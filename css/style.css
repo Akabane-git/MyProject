@@ -1,0 +1,167 @@
+/* css\style.css */
+@charset "utf-8";
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.0/font/bootstrap-icons.css");
+
+header nav ul {
+  padding: 16;
+  display: solid;
+  gap: 16px;
+}
+
+
+.sample{
+  width: 300px;
+  padding: 16px;
+  position: fixed; /* 修理ではなく「固定」の意味 */   
+  right: 32px;  /* browser右端から32pxの位置に配置 */
+  bottom: 32px; /* browser下端から32pxの位置に配置 */
+}
+.message {
+  width: 300px;
+  background: black;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  position: fixed; /* 修理ではなく「固定」の意味 */   
+  right: 32px;  /* browser右端から32pxの位置に配置 */
+  bottom: 32px; /* browser下端から32pxの位置に配置 */
+  animation: fade-in 2s forwards;
+  /* あるkeyframesを2秒かけて再生、forward(前に進む)のまま */
+  /* animation-fill-mode: forwards; (fill=空白の時間を埋める / forwards=進んだ先の状態で) */
+}
+@keyframes popup{
+  0%  { transform: translateY(100px); }
+  20% { transform: none; }
+  80% { transform: none; }
+  100%{ transform: translateY(100px); }
+}
+@keyframes fade-in{
+  0%  { transform: translateY(10px); opacity: 0; }
+  20% { transform: none; opacity: 1; }
+  80% { transform: none; opacity: 1; }
+  100%{ 
+    transform: translateY(10px);
+     opacity: 0;
+    pointer-events: none;
+    }
+}
+
+/* =========================================
+   ローディングスピナー（回転アニメーション）
+   ========================================= */
+.loading {
+  width: 32px;
+  /* 図形の横幅 */
+  height: 32px;
+  /* 図形の高さ */
+  border-top: 8px solid red;
+  border-right: 8px solid blue;
+  border-bottom: 8px solid green;
+  border-left: 8px solid yellow;
+  border-radius: 50%;
+  /* 四角形を50%丸めて完全な円にする */
+  /* spinという動きを、0.8秒かけて、無限に(infinite)、一定速度で(linear)繰り返す */
+  animation: spin 800ms infinite linear;
+}
+
+/* 「spin」という名前のアニメーション設計図 */
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+    /* 終了時100%で、時計回りに360度回転させる */
+  }
+}
+
+/* =========================================
+   ボタンのスタイル（クラスセレクター版）
+   ========================================= */
+.btn-anime {
+  all: unset;
+  /* ブラウザ標準のボタンデザインをリセット */
+  border: 2px solid black;
+  /* 黒い枠線（太さ2px） */
+  font-weight: bold;
+  /* 文字を太字にする */
+  border-radius: 4px;
+  /* 角を少し丸くする */
+  padding: 4px 8px;
+  /* 内側の余白（上下4px、左右8px） */
+  cursor: pointer;
+  /* マウスを乗せたときに指マークにする */
+  transition: background 300ms;
+  /* 背景色の変化を0.3秒かけて滑らかにする */
+}
+
+/* .btn-anime にマウスが乗ったとき（ホバー時）のスタイル */
+.btn-anime:hover {
+  background: black;
+  color: white;
+}
+
+/* =========================================
+   四角形の移動・変形アニメーション（練習用）
+   ========================================= */
+.box {
+  width: 80px;
+  /* 箱の横幅 */
+  height: 80px;
+  /* 箱の高さ */
+  background: pink;
+  /* 箱の背景色 */
+  /* transition: 1s, border-redius 1s; */
+  /* transition: transform 2s linear; */
+  /* transition-property: border-radius; */
+  /* transition-property: transform; */
+  /* transition-duration: 2s; */
+  /* transition-timing-function: ease-in; */
+  /* transition-delay: 300ms; */
+  /* transform-origin: top left; */
+
+  /* animation-name: move-around; */
+  /* animation-duration: 4s; */
+  /* animation-iteration-count: infinite; */
+  /* animation-delay: 1s; */
+  /* animation-direction: alternate; */
+
+  /* move-aroundの動きを、4秒かけて、無限に、1秒待ってから開始し、往復(alternate)させる */
+  animation: move-around 4s infinite 1s alternate;
+}
+
+/* 「move-around」という名前のアニメーション設計図 */
+@keyframes move-around {
+  25% {
+    transform: translate(100px, 0);
+    /* 25%時点：右に100px移動 */
+    border-radius: 0;
+    /* 角は四角のまま */
+  }
+
+  50% {
+    transform: translate(100px, 100px);
+    /* 50%時点：さらに下に100px移動 */
+    border-radius: 50%;
+    /* 丸い円に変形 */
+  }
+
+  75% {
+    transform: translate(0, 100px);
+    /* 75%時点：左に戻って100px下の位置へ */
+    border-radius: 0;
+    /* 四角に戻る */
+  }
+
+  100% {
+    transform: translate(0, 200px);
+    /* 100%時点：さらに下に100px移動（計200px下） */
+  }
+}
+/* .box にマウスが乗ったときの変形テスト用 */
+/* .box2:hover { */
+  /* transform: translateX(100px); */
+  /* border-radius: 50%; */
+  /* transform: translateX(100px) rotate(45deg); */
+  /* transform: rotate(45deg) translateX(100px); */
+  /* transform: translate(40px, -40px); */
+  /* transform: rotate(45deg); */
+  /* transform: scale(.5); */
+/* } */
