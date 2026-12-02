@@ -1,4 +1,11 @@
 // js\jsgrammar.js
+
+document.querySelectorAll('pre code').forEach((el) => {
+  el.textContent = el.textContent.replace(/^\s*\n/, '').replace(/\n\s*$/, '');
+});
+
+hljs.highlightAll();
+
 const TITLE = "JS基礎文法編";
 let step = 0; // ++step で 1 から始まるように 0 スタートにしておくと便利！
 console.log(`=== ${TITLE} 読み込み開始 ===`);
@@ -47,3 +54,146 @@ console.log(`[${TITLE} #${++step}] \n文字列の表示 など`);
 
 // #12 文字列操作
 console.log(`[${TITLE} #${++step}] \n文字列操作`);
+const fname = 'Taro';
+const lname = 'Yamada';
+console.log('My name is ' + fname + ' ' + lname + ', call me ' + fname + '!');
+ console.log(`My name is ${fname} ${lname}, call me ${fname}!`);
+
+
+// js\jsgrammar.js
+// #13 数値や文字の扱いを意識してみる
+console.log(`[${TITLE} #${++step}] \n数値や文字の扱いを意識する`);
+
+console.log(`
+ const n = prompt('Any number?');
+ console.log('そのまま足す（文字扱い）:', n + 10);
+ console.log('Number() で数値化:', Number(n) + 10);
+`);
+function runNumberCheck() {
+  const n = prompt('Any number + 10');
+  console.log('そのまま足す（文字扱い）:', n + 10);
+  console.log('Number() で数値化:', Number(n) + 10);
+}
+const btn13 = document.getElementById('runPrompt13');
+if (btn13) {
+  btn13.addEventListener('click', runNumberCheck);
+}
+
+// #14 IF
+console.log(`[${TITLE} #${++step}] \nIF`);
+
+// #15 IF-2
+console.log(`[${TITLE} #${++step}] \nIF-2`);
+function runScoreCheck() {
+  const score = Number(prompt('score?'));
+  if (score >= 90) {
+    console.log('A!');
+  } else {
+    console.log('not A');
+  }
+}
+const btn15 = document.getElementById('runIf15');
+if (btn15) {
+  btn15.addEventListener('click', runScoreCheck);
+}
+
+// #16 If else if else ...
+console.log(`[${TITLE} #${++step}] \nif else if else`);
+
+function runGradeCheck() {
+  const score = Number(prompt('score?'));
+  if (score >= 90) {
+    console.log('A!');
+  } else if (score >= 80) {
+    console.log('B');
+  } else if (score >= 70) {
+    console.log('C');
+  } else {
+    console.log('default or your input mistakes');
+  }
+}
+
+const btn16 = document.getElementById('runIf16');
+if (btn16) {
+  btn16.addEventListener('click', runGradeCheck);
+}
+
+// #17 switch, case
+console.log(`[${TITLE} #${++step}] \nswitch(条件){ case`);
+
+function runSignalCheck() {
+  const color = prompt('signal color');
+
+  switch (color) {
+    case 'red': console.log('Stop!'); break;
+    case 'yellow': console.log('Slow down!'); break;
+    case 'blue':
+    case 'green': console.log('Go!'); break;
+    default: console.log('Wrong color'); break;
+  }
+}
+
+const btn17 = document.getElementById('runSwitch17');
+if (btn17) {
+  btn17.addEventListener('click', runSignalCheck);
+}
+
+// #18 for(let i=0; i<3; i++){}
+console.log(`[${TITLE} #${++step}] \nfor(条件){}`);
+
+// #19 for(let i=0; i<3; i++){}
+console.log(`[${TITLE} #${++step}] \nfor i<=3`);
+
+function run19Sec() {
+  for (let i = 0; i <= 3; i++) {
+    console.log(`i=${i}: Hello!`);
+  }
+}
+const btn19Sec = document.getElementById('19sec');
+if (btn19Sec) {
+  btn19Sec.addEventListener('click', run19Sec);
+}
+
+// #20 Nested for loop
+console.log(`[${TITLE} #${++step}] \nNested for loop`);
+
+function runSec20() {
+  const taxrate = 1.1;
+  for (let price = 150; price <= 160; price += 10) {
+    console.log(`Price: ${price}`);
+    for (let amount = 120; amount <= 140; amount += 10) {
+      const total = price * amount * taxrate;
+      console.log(`Amount: ${amount}`);
+      console.log(`Rate: ${taxrate}`);
+      console.log(`total: ${total}`);
+    }
+  }
+}
+const btnSec20 = document.getElementById('sec20');
+if (btnSec20) {
+  btnSec20.addEventListener('click', runSec20);
+}
+
+// #21 while(){}
+console.log(`[${TITLE} #${++step}] \nWhile{}`);
+
+// #22 do{}while();
+console.log(`[${TITLE} #${++step}] \ndo{}while();`);
+
+function runSec22() {
+  let command;
+
+  do {
+    command = Number(prompt('Menu: any number or 0 to exit'));
+    if (command === 0) {
+      console.log('Exited');
+    } else {
+      console.log(`Menu ${command} processed`);
+    }
+  } while (command !== 0);
+}
+
+const btnSec22 = document.getElementById('sec22');
+if (btnSec22) {
+  btnSec22.addEventListener('click', runSec22);
+}

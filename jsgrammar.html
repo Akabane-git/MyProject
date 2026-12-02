@@ -8,7 +8,9 @@
   <title>JS Grammar | MyProject</title>
   <link rel="icon" href="images/icon.png">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/styles/github.min.css">
   <link rel="stylesheet" href="css/jsgrammar.css">
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@latest/build/highlight.min.js" defer></script>
   <script src="js/jsgrammar.js" defer></script>
 </head>
 
@@ -22,13 +24,7 @@
     </nav>
   </header>
 
-重複を整理して、セクション内をスッキリ並べ替えました。
 
-* **特殊文字:** 文脈ごとの意味や、改行（`\n`）などの役割をまとめた項目に統合
-* **エスケープシーケンス:** 逃がす仕組みや具体例（`\"` / `\'` / `\\` / `\n`）をまとめて配置し、後ろの重複を整理
-* **文字列の囲み記号:** `" "` / `' '` / `` `` の違いがすぐ比較できるように順番を整理
-
-```html
   <section>
     <h4>JavaScript 基本文法編</h4>
 
@@ -63,11 +59,140 @@
     <p>
       テンプレートリテラル。${変数} の埋め込みや、複数行の改行がそのままできる。
     </p>
+
+    <h5>文字列操作</h5>
+    <p>
+      My name is Taro Yamada call, me Taro!<br>
+      これを console上で表示したい場合<br>
+      const fname = 'Taro';<br>
+      const lname = 'Yamada';<br>
+      console.log('My name is ' + fname + ' ' + lname + ', call me ' + fname + '!');<br>
+      <br>
+      ただ、これだと長いので<br>
+      console.log(`My name is ${fname} ${lname}, call me ${fname}!`);<br>
+      気にすること<br>
+      <b>`（バッククォート）</b>は Shift + @ キー（環境によって異なる場合あり）<br>
+      ${ } の中には定数だけでなく変数や計算式なども埋め込める<br>
+      <b>`（バッククォート）</b>内は `+` や区切りを気にせず文字列や改行を書きやすい（` 自体を入れたいときは \` でエスケープ）<br>
+    </p>
+
+
+    <h5>prompt()</h5>
+    <p>
+      楽しいプログラム！ユーザーからの入力をブラウザ画面から受け取れる仕組み。<br>
+      Javaで画面を作って入力を受け取る仕組みを自前で作るよりずっと手軽で、<br>
+      <b>const n = prompt('Any number?');</b><br>
+      と書くだけで、デフォルトではブラウザ上部に次のような入力ダイアログが表示される。<br>
+      ---------------------<br>
+      このページの内容<br>
+      Any number?<br>
+      【 入力画面 】<br>
+      【OK】【キャンセル】<br>
+      ---------------------<br>
+      .jsファイルのトップ（関数やイベント条件なし）に書いておくと、ページ読み込み時に自動で出てくる。<br>
+      prompt() で受け取った値は文字列として扱われる（Javaの main(String[] args) や入力処理のように、まず文字列として受け取って必要な形に変換する感覚に近い）。<br>
+      そのため、計算したいときは Number() で数値に変換する処理が必要になる。<br>
+      .jsファイルのトップに<br>
+      const n = prompt('Any number + 10');<br>
+      console.log('そのまま足す（文字扱い）:', n + 10);<br>
+      console.log('Number() で数値化:', Number(n) + 10);<br>
+      と書いて「10」と入力した場合、コンソールには次のように表示される。<br>
+      そのまま足す（文字扱い）: 1010<br>
+      Number() で数値化: 20<br>
+      掛け算や割り算を試したり、prompt() に出すメッセージを変えたりして実験すると、動きの違いがよく見えて面白い！<br>
+      下のボタンを押すと、ブラウザ表示後F12で表示されるコンソール画面で確認することができる。
+    </p>
+    <button id="runPrompt13" type="button">#13 入力を試す</button>
+
+    <h5>#15 IF-2（条件分岐の基本）</h5>
+    <p>
+      prompt() で受け取った入力を Number() で数値化し、if / else で条件によって処理を分ける。<br>
+      90以上なら「A!」、それ未満（または数値に変換できなかった場合）なら「not A」を表示する。<br>
+      下のボタンを押すと、ブラウザ表示後F12で表示されるコンソール画面で確認することができる。
+      const score = Number(prompt('score?'));<br>
+      if (score >= 90) {<br>
+      &nbsp;&nbsp;console.log('A!');<br>
+      } else {<br>
+      &nbsp;&nbsp;console.log('not A');<br>
+      }
+    </p>
+    <button id="runIf15" type="button">#15 IF-2 を試す</button>
+
   </section>
 
-```
+  <h5>#16 if / else if / else</h5>
+  <p>
+    上から順に条件判定し、どれにも当てはまらなければ最後の else に進む（スペース区切りの <code>else if</code> に注意）。<br>
+    F12のコンソールを開いて下のボタンを押して確認。<br>
+    const score = Number(prompt('score?'));<br>
+    if (score >= 90) {<br>
+    &nbsp;&nbsp;console.log('A!');<br>
+    } else if (score >= 80) {<br>
+    &nbsp;&nbsp;console.log('B');<br>
+    } else if (score >= 70) {<br>
+    &nbsp;&nbsp;console.log('C');<br>
+    } else {<br>
+    &nbsp;&nbsp;console.log('default or your input mistakes');<br>
+    }
+  </p>
+  <button id="runIf16" type="button">#16 if / else if / else を試す</button>
 
-重複がなくなって、後から見返したときも流れが追いやすくなっています。この調子で次の単元も進めていきましょう！
+  <h5> Switch(条件){ case } </h5>
+  <pre><code>
+    const color = prompt('signal color');
+
+    switch (color) {
+      case 'red': console.log('Stop!'); break;
+      case 'yellow': console.log('Slow down!'); break;
+      case 'blue':
+      case 'green': console.log('Go!'); break;
+      default: console.log('Wrong color'); break;
+    }
+</code></pre>
+<button id="runSwitch17" type="button">Run Switch (#17)</button>
+
+<h5>#19 for(let i=0; i&lt;3; i++){}</h5>
+<pre><code>
+  for (let i = 0; i &lt; 3; i++) {
+    console.log(`i=${i}: Hello!`);
+  }
+
+ // ※`(バッククォート) = Shift + @ = ` に注意!
+</code></pre>
+  <button id="19sec" type="button">Try #19: for</button>
+
+<h5>Nested for loop</h5>
+<pre><code>
+const taxrate = 1.1;
+
+for (let price = 150; price &lt;= 160; price += 10) {
+  console.log(`Price: ${price}`);
+  for (let amount = 120; amount &lt;= 140; amount += 10) {
+    const total = price * amount * taxrate;
+    console.log(`Amount: ${amount}`);
+    console.log(`Rate: ${taxrate}`);
+    console.log(`total: ${total}`);
+  }
+}
+</code></pre>
+<button id="sec20" type="button">Try #20: Nested for loop</button>
+
+<h5>#22 do{}while();</h5>
+<pre><code>
+let command;
+
+do {
+  command = Number(prompt('Menu: any number or 0 to exit'));
+  if (command === 0) {
+    console.log('Exited');
+  } else {
+    console.log(`Menu ${command} processed`);
+  }
+} while (command !== 0);
+
+// * ${}を使うときは `(バッククォート)!
+</code></pre>
+<button id="sec22" type="button">Try #22: do{}while();</button>
 
 </body>
 
