@@ -41,3 +41,9 @@ console.log(`[${TITLE} #${++step}] \n宣言に使える文字など`);
 
 // #10 よくやるよ
 console.log(`[${TITLE} #${++step}] \nJavaでもよくやる X = X +1 など`);
+
+// #11 文字を出してみよう
+console.log(`[${TITLE} #${++step}] \n文字列の表示 など`);
+
+// #12 文字列操作
+console.log(`[${TITLE} #${++step}] \n文字列操作`);
