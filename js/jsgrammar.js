@@ -201,7 +201,6 @@ if (btnSec22) {
 // #23 break, continue
 console.log(`[${TITLE} #${++step}] \nbreak, continue`);
 
-// .js
 function runSec23() {
   let amount = 100;
   for (let year = 1; year <= 30; year++) {
@@ -215,3 +214,41 @@ const btnSec23 = document.getElementById('sec23');
 if (btnSec23) {
   btnSec23.addEventListener('click', runSec23);
 }
+
+// #24 Ternary operator (Conditional operator)(条件演算子(三項演算子))
+console.log(`[${TITLE} #${++step}]
+Ternary operator (Conditional operator)
+条件演算子(三項演算子))`);
+
+function runSec24() {
+  const score = Number(prompt('score?'));
+  const result = score > 80 ? 'A' : 'B';
+  console.log(result);
+}
+const btnSec24 = document.getElementById('sec24');
+if (btnSec24) { btnSec24.addEventListener('click', runSec24); }
+
+// #25 Logical operator(論理演算子)
+console.log(`[${TITLE} #${++step}]
+Logical operator
+論理演算子
+`);
+
+function runSec25(){
+  const english = Number(prompt('English?'));
+  const math = Number(prompt('Math?'));
+  if(english >= 80 && math >= 80){ console.log('A'); }
+  else{ console.log('B'); }
+}
+const btnSec25 = document.getElementById('sec25');
+if (btnSec25) { btnSec25.addEventListener('click', runSec25); }
+
+// #26 How scope works (スコープの仕組み)
+console.log(`[${TITLE} #${++step}]
+How scope works
+スコープの仕組み)`);
+
+// #27 Loading multiple scripts (複数のscriptの読み込み)
+console.log(`[${TITLE} #${++step}]
+Loading multiple scripts
+複数のscriptの読み込み`);

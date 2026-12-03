@@ -30,19 +30,19 @@
 
     <h5>特殊文字</h5>
     <p>
-      文字や記号のうち、文脈や構文の中で特別な意味・役割を持つもののこと（英語では special character など）。<br>
-      JavaScriptの文字列リテラルでは囲み記号（" や '）や改行（\n）、\ などが構文や出力に影響する。<br>
+      文字や記号のうち、文脈や構文の中で特別な意味・役割を持つもののこと(英語では special character など)。<br>
+      JavaScriptの文字列リテラルでは囲み記号(" や ')や改行(\n)、\ などが構文や出力に影響する。<br>
       ※ @ や / はJSの文字列中ではそのまま書け、&lt;&gt; はHTML側でタグとして扱われるなど、文脈によって意味が変わる。
     </p>
 
     <h5>エスケープシーケンス</h5>
     <p>
       特殊文字や記号を「逃がす」ための、\ と後続の文字が並んだシーケンス(並び)の記述のこと。<br>
-      改行を表す「\n」（" " や ' ' の中で改行したいときに使用。直接改行するとエラー）、引用符を文字として入れる「\"」や「\'」、\ 自身を逃がす「\\」などがある。<br>
+      改行を表す「\n」(" " や ' ' の中で改行したいときに使用。直接改行するとエラー)、引用符を文字として入れる「\"」や「\'」、\ 自身を逃がす「\\」などがある。<br>
       「\n」を改行させず文字としてそのまま表示したいときは、「\\n」のように「\」自体を逃がす必要があり、少しややこしくなる。
     </p>
 
-<h5>バッククォーテーション（` `）</h5>
+<h5>バッククォーテーション(` `)</h5>
 <p>
   別名、<b>テンプレートリテラル</b><br>
   JavaScriptでの文字列出力等の<b>基本</b><br>
@@ -60,17 +60,17 @@
 </code></pre>
 
 
-    <h5>ダブルクォーテーション（" "）</h5>
+    <h5>ダブルクォーテーション(" ")</h5>
     <p>
-      普通の文字列を作る（1行のみ）。Javaと同じ感覚で使える。<br>
+      普通の文字列を作る(1行のみ)。Javaと同じ感覚で使える。<br>
       基本リテラルにしちゃうので、あまりエスケープ処理を考えなくていい。<br>
       但、『 " 』そのものを『 " " 』の中で使いたい場合<br>
       <b>区切り</b>として判断されてしまうので、その場合は『 \" 』のようにエスケープ処理を行う
     </p>
 
-    <h5>シングルクォーテーション（' '）</h5>
+    <h5>シングルクォーテーション(' ')</h5>
     <p>
-      普通の文字列を作る（1行のみ）。機能はダブルクォーテーションと100%同じ（別の引用符で囲むとエスケープを減らせる）。
+      普通の文字列を作る(1行のみ)。機能はダブルクォーテーションと100%同じ(別の引用符で囲むとエスケープを減らせる)。
     </p>
 
 
@@ -85,9 +85,9 @@
       ただ、これだと長いので<br>
       console.log(`My name is ${fname} ${lname}, call me ${fname}!`);<br>
       気にすること<br>
-      <b>`（バッククォート）</b>は Shift + @ キー（環境によって異なる場合あり）<br>
+      <b>`(バッククォート)</b>は Shift + @ キー(環境によって異なる場合あり)<br>
       ${ } の中には定数だけでなく変数や計算式なども埋め込める<br>
-      <b>`（バッククォート）</b>内は `+` や区切りを気にせず文字列や改行を書きやすい（` 自体を入れたいときは \` でエスケープ）<br>
+      <b>`(バッククォート)</b>内は `+` や区切りを気にせず文字列や改行を書きやすい(` 自体を入れたいときは \` でエスケープ)<br>
     </p>
 
 
@@ -103,25 +103,25 @@
       【 入力画面 】<br>
       【OK】【キャンセル】<br>
       ---------------------<br>
-      .jsファイルのトップ（関数やイベント条件なし）に書いておくと、ページ読み込み時に自動で出てくる。<br>
-      prompt() で受け取った値は文字列として扱われる（Javaの main(String[] args) や入力処理のように、まず文字列として受け取って必要な形に変換する感覚に近い）。<br>
+      .jsファイルのトップ(関数やイベント条件なし)に書いておくと、ページ読み込み時に自動で出てくる。<br>
+      prompt() で受け取った値は文字列として扱われる(Javaの main(String[] args) や入力処理のように、まず文字列として受け取って必要な形に変換する感覚に近い)。<br>
       そのため、計算したいときは Number() で数値に変換する処理が必要になる。<br>
       .jsファイルのトップに<br>
       const n = prompt('Any number + 10');<br>
-      console.log('そのまま足す（文字扱い）:', n + 10);<br>
+      console.log('そのまま足す(文字扱い):', n + 10);<br>
       console.log('Number() で数値化:', Number(n) + 10);<br>
       と書いて「10」と入力した場合、コンソールには次のように表示される。<br>
-      そのまま足す（文字扱い）: 1010<br>
+      そのまま足す(文字扱い): 1010<br>
       Number() で数値化: 20<br>
       掛け算や割り算を試したり、prompt() に出すメッセージを変えたりして実験すると、動きの違いがよく見えて面白い！<br>
       下のボタンを押すと、ブラウザ表示後F12で表示されるコンソール画面で確認することができる。
     </p>
     <button id="runPrompt13" type="button">#13 入力を試す</button>
 
-    <h5>#15 IF-2（条件分岐の基本）</h5>
+    <h5>#15 IF-2(条件分岐の基本)</h5>
     <p>
       prompt() で受け取った入力を Number() で数値化し、if / else で条件によって処理を分ける。<br>
-      90以上なら「A!」、それ未満（または数値に変換できなかった場合）なら「not A」を表示する。<br>
+      90以上なら「A!」、それ未満(または数値に変換できなかった場合)なら「not A」を表示する。<br>
       下のボタンを押すと、ブラウザ表示後F12で表示されるコンソール画面で確認することができる。
       const score = Number(prompt('score?'));<br>
       if (score >= 90) {<br>
@@ -136,7 +136,7 @@
 
   <h5>#16 if / else if / else</h5>
   <p>
-    上から順に条件判定し、どれにも当てはまらなければ最後の else に進む（スペース区切りの <code>else if</code> に注意）。<br>
+    上から順に条件判定し、どれにも当てはまらなければ最後の else に進む(スペース区切りの <code>else if</code> に注意)。<br>
     F12のコンソールを開いて下のボタンを押して確認。<br>
     const score = Number(prompt('score?'));<br>
     if (score >= 90) {<br>
@@ -232,14 +232,13 @@ for(let year = 1; year<=30; year++){
 &lt;button id="sec23" type="button"&gt; TrySec23 &lt;/button&gt;
 
 &lt;button&gt;&lt;/button&gt; : ボタン要素を作るタグ
-id="sec23"        : 要素を識別する名前（divなど他のタグにも使える）
-type="button"     : ボタンの種別（button / submit / reset のひとつ）
+id="sec23"        : 要素を識別する名前(divなど他のタグにも使える)
+type="button"     : ボタンの種別(button / submit / reset のひとつ)
 
 type=" "の説明(&lt;button タグにおいての話)
-type="button"     : 初期動作がないボタンという機能のみ（JSで後から処理をつける）
+type="button"     : 初期動作がないボタンという機能のみ(JSで後から処理をつける)
 type="submit"     : フォームの入力内容を送信するボタン
 type="reset"      : フォームの入力内容を初期値に戻すボタン
-
 
 // .js
 function runSec23() {
@@ -257,25 +256,114 @@ if (btnSec23) { btnSec23.addEventListener('click', runSec23); }
 document.getElementById('id名');
 document. : &lt;script src="xxx.js" defer&gt;&lt;/script&gt; で呼ばれている .html ページ全体
 getElementById('id名');
-    : Get element by ID（'id名'）
-      ここでは id="sec23" を持つ要素（&lt;button id="sec23" type="button"&gt;）を取り出す
+    : Get element by ID('id名')
+      ここでは id="sec23" を持つ要素(&lt;button id="sec23" type="button"&gt;)を取り出す
 if (btnSec23) : HTML内に該当の要素が見つかり、btnSec23 に要素が入っているなら
 btnSec23.addEventListener('click', runSec23);
 btnSec23.に
 addEventListener('このイベントが起きたら', このfunctionを実行);
-Add Event Listener : イベントを聞き取る仕組み（耳・係）を追加する命令
+Add Event Listener : イベントを聞き取る仕組み(耳・係)を追加する命令
 addEventListener('イベント名', 実行するfunction);
 イベント名:click : clickされたら実行
 
 ※ 実行するfunctionには () をつけない
-  runSec23     → クリックされたときに呼ばれる（登録）
+  runSec23     → クリックされたときに呼ばれる(登録)
   runSec23()   → クリックを待たずにその場で実行されてしまう
 
-※ 他のイベント名の例（必要に応じて）
+※ 他のイベント名の例(必要に応じて)
   'change'     → 入力や選択の内容が変わったとき
   'keydown'    → キーボードのキーが押されたとき
   'mouseover'  → マウスカーソルが乗ったとき
 </code></pre>
+
+<h5>#24 Ternary operator (Conditional operator): 三項演算子(条件演算子)</h5>
+<p>
+Conditional operator(条件演算子)<br>
+Ternary operator(三項演算子)<br>
+実務の会話やコメントではTernary operatorの方がよく使われる。<br>
+Ternary(ターナリー)とは、「3つの要素から成る」という意味<br>
+1つの要素 = Unary<br>
+2つの要素 = Binary<br>
+3つの要素 = Ternary<br>
+Conditional(コンディショナル)は「条件付きの」という意味<br>
+JavaScriptの公式ドキュメント(MDN)では Conditional (ternary) operator と併記されている
+</p>
+<pre><code>
+const score = Number(prompt('score?'));
+const result = score > 80 ? 'A' : 'B';
+console. log(result);
+</code></pre>
+
+<button id="sec24" type="button"> TrySec24 Ternary Operator </button>
+
+<h5>#25 Logical operator(論理演算子)</h5>
+<pre><code>
+const english = Number(prompt('English?'));
+const math = Number(prompt('Math?'));
+
+if(english >= 80 && math >= 80){ console.log('A'); }
+else{ console.log('B'); }
+</code></pre>
+<p>
+logical adj.(論理的な、筋の通った)<br>
+logic n.(論理、論理学、筋道)<br>
+logically adv.(論理的に)<br>
+語源はギリシャ語の logos(言葉・理性・思考)からで、同じ語源を持つ言葉に<br>
+dialogue n.(対話、会話)：一般的な文章・日常英語での標準表記<br>
+dialog n.(ダイアログ)： 画面のポップアップ窓など、IT用語での標準表記<br>
+catalog n.(目録、カタログ)：IT・米語では_log, 英では_logue<br>
+等がある
+</p>
+
+<button id="sec25" type="button"> Try Sec25 Logical Operator </button>
+
+
+<h5>#26 How scope works (スコープの仕組み)</h5>
+<p>
+scope n.(範囲、領域、有効範囲)：変数や関数にアクセスできる境界・範囲のこと<br>
+プログラム内においては大きく2種類あり、local scopeの中にさらに2つのスコープがある<br>
+1. global scope: プログラム全体からアクセスできる有効範囲（誤作動や名前の衝突の原因になるため、共通定数など最小限にとどめる）<br>
+2. local scope: 特定の範囲内だけに限定された有効範囲<br>
+　・function scope: function() { } の中だけで有効な範囲<br>
+　・block scope: ifやforなどの { } で囲まれた範囲（let / const が適用される）<br>
+global adj.(全体の、世界規模の)：<br>
+local adj.(局所的な、特定の場所の)：<br>
+block n.(塊、区画)：<br>
+Gitの --global(PC全体の設定) と --local(特定リポジトリ限定の設定) と同じ概念<br>
+<br>
+scopeの語源はギリシャ語の skopos(見る人、的、狙い)からで、同じ語源を持つ言葉に<br>
+telescope n.(望遠鏡)：tele(遠く) + scope(見るもの)<br>
+microscope n.(顕微鏡)：micro(小さい) + scope(見るもの)<br>
+等がある
+</p>
+
+<h5>#27 Loading multiple scripts (複数のscriptの読み込み)</h5>
+<p>
+load tv.(読み込む、積む)：プログラムやデータをメモリ上に展開すること<br>
+multiple adj.(複数の、多様な)：2つ以上あること<br>
+script n.(台本、原稿、スクリプト)：コンピュータが順番に実行する命令を書いたプログラム・ファイルのこと<br>
+語源はラテン語の scribere(書く)からで、同じ語源を持つ言葉に<br>
+describe tv.(描写する、説明する)：de(詳しく) + scribe(書く)<br>
+subscribe iv.(定期購読する、登録する)：sub(下に) + scribe(署名を書く)<br>
+等がある
+<br>
+【複数script読み込み時の注意点：名前の衝突(Conflict)】<br>
+1つのHTMLで複数の.jsを読み込むと、すべて同じ global scope を共有する。<br>
+そのため、別ファイルでも同じ名前の変数(const / let)をグローバルに定義すると衝突(エラー)が起きる。<br>
+対策：処理を { } (block scope) や function (function scope) の中に閉じ込めること。<br>
+<br>
+con_flict iv.(Sがwith Aと衝突する・矛盾する) n.(衝突、対立、競合)：con(共に・互いに) + flict(ぶつける)<br>
+in_flict tv.(Oに苦痛・打撃などを与える)：in(〜に) + flict(ぶつける)<br>
+af_flict tv.(Oを悩ませる、苦しめる)：af(〜へ) + flict(ぶつける)<br>
+等がある
+
+等がある
+
+</p>
+
+
+
+
 </body>
 
 </html>
