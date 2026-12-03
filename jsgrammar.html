@@ -42,6 +42,24 @@
       「\n」を改行させず文字としてそのまま表示したいときは、「\\n」のように「\」自体を逃がす必要があり、少しややこしくなる。
     </p>
 
+<h5>バッククォーテーション（` `）</h5>
+<p>
+  別名、<b>テンプレートリテラル</b><br>
+  JavaScriptでの文字列出力等の<b>基本</b><br>
+  入力は Shift + @<br>
+  <code>${定数 / 変数}</code> で埋め込みができ、カンマや連結記号なしで改行もそのまま反映される。
+</p>
+<pre><code>
+// .jsファイル記述
+  console.log(`1行目
+2行目`);
+
+// コンソール出力: 
+1行目
+2行目
+</code></pre>
+
+
     <h5>ダブルクォーテーション（" "）</h5>
     <p>
       普通の文字列を作る（1行のみ）。Javaと同じ感覚で使える。<br>
@@ -55,10 +73,6 @@
       普通の文字列を作る（1行のみ）。機能はダブルクォーテーションと100%同じ（別の引用符で囲むとエスケープを減らせる）。
     </p>
 
-    <h5>バッククォーテーション（` `）</h5>
-    <p>
-      テンプレートリテラル。${変数} の埋め込みや、複数行の改行がそのままできる。
-    </p>
 
     <h5>文字列操作</h5>
     <p>
@@ -157,7 +171,7 @@
     console.log(`i=${i}: Hello!`);
   }
 
- // ※`(バッククォート) = Shift + @ = ` に注意!
+ // `(バッククォート) = Shift + @ = ` に注意!
 </code></pre>
   <button id="19sec" type="button">Try #19: for</button>
 
@@ -190,10 +204,78 @@ do {
   }
 } while (command !== 0);
 
-// * ${}を使うときは `(バッククォート)!
+// ${}を使うときは `(バッククォート)
 </code></pre>
 <button id="sec22" type="button">Try #22: do{}while();</button>
 
+<h5>#23 break, amount</h5>
+<pre><code>
+amount = 100;
+
+for(let year = 1; year<=30; year++){
+  amount *= 1.05; // 複利で5%づつ上昇
+
+  if(amount < 200){ continue; } // 次のyearへ
+  if(amount > 300){ break; }    // for(let yearを抜ける
+  
+  console.log(`Year ${year}: ${amount}`);  
+}
+// 結論 200以下なら記述されず300を超えたらfor内でも終わる
+</code></pre>
+<!-- .html -->
+<button id="sec23" type="button">TrySec23</button>
+<br>
+
+<h5>Interlude - Understanding of .html.js</h5>
+<pre><code>
+// .html
+&lt;button id="sec23" type="button"&gt; TrySec23 &lt;/button&gt;
+
+&lt;button&gt;&lt;/button&gt; : ボタン要素を作るタグ
+id="sec23"        : 要素を識別する名前（divなど他のタグにも使える）
+type="button"     : ボタンの種別（button / submit / reset のひとつ）
+
+type=" "の説明(&lt;button タグにおいての話)
+type="button"     : 初期動作がないボタンという機能のみ（JSで後から処理をつける）
+type="submit"     : フォームの入力内容を送信するボタン
+type="reset"      : フォームの入力内容を初期値に戻すボタン
+
+
+// .js
+function runSec23() {
+  let amount = 100;
+  for (let year = 1; year &lt;= 30; year++) {
+    amount *= 1.05;
+    if (amount &lt; 200) { continue; } 
+    if (amount &gt; 300) { break; }
+    console.log(`Year ${year}: ${amount}`);
+  }
+}
+const btnSec23 = document.getElementById('sec23');
+if (btnSec23) { btnSec23.addEventListener('click', runSec23); }
+
+document.getElementById('id名');
+document. : &lt;script src="xxx.js" defer&gt;&lt;/script&gt; で呼ばれている .html ページ全体
+getElementById('id名');
+    : Get element by ID（'id名'）
+      ここでは id="sec23" を持つ要素（&lt;button id="sec23" type="button"&gt;）を取り出す
+if (btnSec23) : HTML内に該当の要素が見つかり、btnSec23 に要素が入っているなら
+btnSec23.addEventListener('click', runSec23);
+btnSec23.に
+addEventListener('このイベントが起きたら', このfunctionを実行);
+Add Event Listener : イベントを聞き取る仕組み（耳・係）を追加する命令
+addEventListener('イベント名', 実行するfunction);
+イベント名:click : clickされたら実行
+
+※ 実行するfunctionには () をつけない
+  runSec23     → クリックされたときに呼ばれる（登録）
+  runSec23()   → クリックを待たずにその場で実行されてしまう
+
+※ 他のイベント名の例（必要に応じて）
+  'change'     → 入力や選択の内容が変わったとき
+  'keydown'    → キーボードのキーが押されたとき
+  'mouseover'  → マウスカーソルが乗ったとき
+</code></pre>
 </body>
 
 </html>

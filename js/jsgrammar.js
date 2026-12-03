@@ -197,3 +197,21 @@ const btnSec22 = document.getElementById('sec22');
 if (btnSec22) {
   btnSec22.addEventListener('click', runSec22);
 }
+
+// #23 break, continue
+console.log(`[${TITLE} #${++step}] \nbreak, continue`);
+
+// .js
+function runSec23() {
+  let amount = 100;
+  for (let year = 1; year <= 30; year++) {
+    amount *= 1.05;
+    if (amount < 200) { continue; }
+    if (amount > 300) { break; }
+    console.log(`Year ${year}: ${amount}`);
+  }
+}
+const btnSec23 = document.getElementById('sec23');
+if (btnSec23) {
+  btnSec23.addEventListener('click', runSec23);
+}
