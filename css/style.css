@@ -75,14 +75,17 @@ header nav ul {
   gap: 16px;
 }
 
-
-.sample {
-  width: 300px;
+.footer {
   padding: 16px;
+  border-radius: 20%;
   position: fixed; /* 修理ではなく「固定」の意味 */   
   right: 32px;  /* browser右端から32pxの位置に配置 */
   bottom: 32px; /* browser下端から32pxの位置に配置 */
 }
+
+
+
+
 .message {
   width: 300px;
   background: black;
