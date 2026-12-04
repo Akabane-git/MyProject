@@ -2,6 +2,73 @@
 @charset "utf-8";
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.0/font/bootstrap-icons.css");
 
+/* style.cssの設計前の基本 */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { padding-bottom: 30vh;}
+/* vh: Viewport Height 見える部分の表示に30%分の余白を一番下に作る */
+
+h1 { margin-left: 8px; } 
+h2 { margin-left: 16px;}
+h3 {
+  margin-left: 24px;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+h4::before { content: "◆ "; }
+h4 {
+  margin:  6px 14px 2px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0 0 2px 0; /* 枠内の余白設定: 同上: 上から右回り */
+  font-size: 1.1rem; /* ブラウザ標準(1rem)より少し大きくする */
+}
+h5 {
+  margin: 6px 14px 0 32px;  /* 枠位置の設定: 上右下左の右回り設定 */
+  padding: 4px 14px 0 6px;     /* 枠内の余白設定: 同上 */
+  font-size: 14px;
+}
+h5 + p {
+  margin:  0 14px 8px 38px;  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0 14px 0 0;     /* 枠内の余白設定: ↑→↓←の設定 */
+}
+
+pre { margin: 0; padding: 0; }
+code.hljs {
+  display: block;
+  margin:  6px 14px 0 24px;  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0 14px 0 14px;    /* 枠内の余白設定: 同上: 上から右回り */
+  background: rgba(245, 245, 245, 0.568);
+
+  border-radius: 8px;
+  tab-size: 2;
+  overflow-x: auto;
+  font-family: Consolas, Monaco, "Cascadia Code", monospace;
+}
+p {
+  margin:  6px 14px 8px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0px 14px 0 0;     /* 枠内の余白設定: ↑→↓←の設定 */
+  font-size: 0.90rem; /* ブラウザ標準(1rem)より少し大きくする */
+}
+/*  */
+button {
+  all: unset;             /* 全部リセット */
+  display: inline-block;  /* ブロックだけど横に並べるよ */
+  margin: 16px  0   0  24px; /* 枠位置の設定: 上右下左の右回り設定 */
+  padding: 4px 8px 6px 8px; /* 枠内の余白設定: 同上 */
+  border: 1px solid blue;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 300ms, color 300ms;
+}
+button:hover {
+  background: rgba(0, 0, 0, 0.466);
+  border: 1px solid whitesmoke;
+  color: white;
+}
+button:active {
+  transform: translateY(1px);
+}
+
 header nav ul {
   padding: 16;
   display: solid;
@@ -9,7 +76,7 @@ header nav ul {
 }
 
 
-.sample{
+.sample {
   width: 300px;
   padding: 16px;
   position: fixed; /* 修理ではなく「固定」の意味 */   
@@ -29,17 +96,17 @@ header nav ul {
   /* あるkeyframesを2秒かけて再生、forward(前に進む)のまま */
   /* animation-fill-mode: forwards; (fill=空白の時間を埋める / forwards=進んだ先の状態で) */
 }
-@keyframes popup{
+@keyframes popup {
   0%  { transform: translateY(100px); }
   20% { transform: none; }
   80% { transform: none; }
   100%{ transform: translateY(100px); }
 }
-@keyframes fade-in{
-  0%  { transform: translateY(10px); opacity: 0; }
+@keyframes fade-in {
+  0% { transform: translateY(10px); opacity: 0; }
   20% { transform: none; opacity: 1; }
   80% { transform: none; opacity: 1; }
-  100%{ 
+  100% { 
     transform: translateY(10px);
      opacity: 0;
     pointer-events: none;
@@ -72,31 +139,6 @@ header nav ul {
   }
 }
 
-/* =========================================
-   ボタンのスタイル（クラスセレクター版）
-   ========================================= */
-.btn-anime {
-  all: unset;
-  /* ブラウザ標準のボタンデザインをリセット */
-  border: 2px solid black;
-  /* 黒い枠線（太さ2px） */
-  font-weight: bold;
-  /* 文字を太字にする */
-  border-radius: 4px;
-  /* 角を少し丸くする */
-  padding: 4px 8px;
-  /* 内側の余白（上下4px、左右8px） */
-  cursor: pointer;
-  /* マウスを乗せたときに指マークにする */
-  transition: background 300ms;
-  /* 背景色の変化を0.3秒かけて滑らかにする */
-}
-
-/* .btn-anime にマウスが乗ったとき（ホバー時）のスタイル */
-.btn-anime:hover {
-  background: black;
-  color: white;
-}
 
 /* =========================================
    四角形の移動・変形アニメーション（練習用）

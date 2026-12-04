@@ -1,11 +1,5 @@
 // js\jsgrammar.js
 
-document.querySelectorAll('pre code').forEach((el) => {
-  el.textContent = el.textContent.replace(/^\s*\n/, '').replace(/\n\s*$/, '');
-});
-
-hljs.highlightAll();
-
 const TITLE = "JS基礎文法編";
 let step = 0; // ++step で 1 から始まるように 0 スタートにしておくと便利！
 console.log(`=== ${TITLE} 読み込み開始 ===`);

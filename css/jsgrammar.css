@@ -1,17 +1,1 @@
 /* css\jsgrammar.css */
-h5{
-  padding-bottom: 0;
-  margin-bottom: 0;
-}
-pre code.hljs {
-  display: block;
-  padding: 0 14px 12px 14px;
-  margin:  0 14px 12px 14px;;
-  border-radius: 6px;
-  tab-size: 2;
-  overflow-x: auto;
-}
-
-pre code {
-  font-family: Consolas, Monaco, "Cascadia Code", monospace;
-}
