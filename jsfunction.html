@@ -1,0 +1,311 @@
+<!-- jsfunction.html -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>JS_Function | MyProject</title>
+  <link rel="icon" href="images/icon.png">
+ 
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/jsfunction.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/jsfunction.js" defer></script>
+
+</head>
+<body>
+  <header> </header> <!-- common.jsより読み込み -->
+  <main>
+
+<h2>JavaScript入門 関数編</h2>
+<h3>#1 Learning roadmap(学習の道のり)</h3>
+<h3>#2 Creating your first function(最初の関数作成)</h3>
+<h4>First Script</h4>
+<pre><code>// jsfunction.js
+{
+function double(num){ return num*2; }
+console.log(double(10));
+console.log(double(4)*3);
+}
+</code></pre>
+<h5>解説</h5>
+<p>
+{ } これで localにし、conflictを避ける<br>
+function はfunctionを作るという宣言で後ろがそのfunction名<br>
+double(num) のnumにはargument(引数)が入ることを表し後ろの{ }がその実行内容<br>
+{ return num*2; } 引数×2をreturn(返す)するよという意味<br>
+以降2つはfunction doubleを呼び出し、returnをconsoleに出力してる。
+</p>
+
+<button id="func02" type="button"> Try Func02 </button>
+
+<h3>#3 Function flow(処理の流れ)</h3>
+<h3>#4 Functions without return values(返り値のない関数)</h3>
+<pre><code>{
+  function sum(a, b){ console.log(a + b); }
+  sum(300, 700);
+}
+// こういう書き方もできる、という例(あまり使いたくない)
+</code></pre>
+
+<h3>#5 Understanding return(returnへの理解)</h3>
+<h4>Undefined</h4>
+<p>
+  undefined<br>
+  n.(未定義値)<br>
+  adj.(未定義の)<br>
+  変数を宣言しただけで値を入れていない時や、関数が return で値を返さなかった時に自動で返される特別な値<br>
+ 
+  語源はラテン語の finire(終わり・境界を決める)からで、同じ語源を持つ言葉に<br>
+  de_fine tv.(Oを定義する、明確にする)：<br>
+  finish tv.(Oを終える) iv.(Sが終わる)：<br>
+  final adj.(最後の、最終の)：<br>
+  等がある<br>
+  例：return; とだけ書いて後ろに値を書かなかった場合も undefined が返る
+</p>
+<h4>NaN</h4>
+<p>
+  NaN： Not a Number の略で、数値として計算できない不正な演算結果を表す特別な値<br>
+  例：引数が必要な関数 double(num) を引数なしで double() と呼ぶと、undefined * 2 の計算になり NaN が返る<br>
+  ※ 特徴：NaN は自分自身とも等しくない（NaN === NaN は false になる）という特殊な性質を持つ
+</p>
+
+<h3>#6 Default parameters(引数にデフォルト値を設定)</h3>
+<h4>.jsに書く場合</h4>
+<pre><code>
+{
+  function calculateTotal(price = 100, amount = 1, rate = 1.1) {
+    return price * amount * rate;
+  }
+  console.log(calculateTotal());             // 110（すべてdefault値で計算）
+  console.log(calculateTotal(100, 10));      // 1100（priceとamountを上書き）
+  console.log(calculateTotal(100, 10, 1.08));// 1080（すべて上書き）
+}
+</code></pre>
+<h5>解説</h5>
+<p>
+  .jsに直接書き<br>
+   関数の仮引数に = 値 を設定しておくことで、呼び出し時に引数を省略した際のデフォルト値（初期値）を決められる。<br>
+  引数を渡した部分だけが新しい値で上書きされ、渡さなかった部分にはデフォルト値がそのまま使われる。<br>
+  .jsに直接に書いた場合には、これで可能だが関数化する際は、多少の変更が必要となる<br>
+  <br>
+  default n.(初期値、デフォルト) tv.(Oを初期設定にする)：何も指定しないときの標準設定<br>
+  parameter n.(仮引数)：関数を定義する側の()に書く受け皿の変数
+</p>
+
+<h4> Wrap in a function</h4>
+<pre><code>
+function runFunc06() {
+  function calculateTotal(price = 100, amount = 1, rate = 1.1) {
+    return price * amount * rate;
+  }
+  const inputPrice = prompt("price?(default: 100)");
+  const inputAmount = prompt("amount?(default: 1)");
+  const inputRate = prompt("rate?(default: 10%)");
+
+  const price = (inputPrice === "" || inputPrice === null) ? undefined : Number(inputPrice);
+  const amount = (inputAmount === "" || inputAmount === null) ? undefined : Number(inputAmount);
+  const rate = (inputRate === "" || inputRate === null) ? undefined : Number(inputRate);
+
+  console.log(calculateTotal(price, amount, rate));
+}
+
+const btnFunc06 = document.getElementById('func06');
+if (btnFunc06) { btnFunc06.addEventListener('click', runFunc06); }
+</code></pre>
+<button id="func06" type="button"> Try Func06 </button>
+
+
+
+<h3>#7 Early return with conditionals(条件分岐による早期リターン)</h3>
+<h4>
+amount(量)を10個以上買った場合、rate(税金)を無料にする場合
+</h4>
+<pre><code>
+function runFunc07() {
+  function calculateTotal(price = 100, amount = 1, rate = 1.1) {
+    
+    if (amount >= 10) { return price * amount; }
+    return price * amount * rate;
+
+  }
+  const inputPrice = prompt("price?(default: 100)");
+  const inputAmount = prompt("amount?(default: 1)");
+  const inputRate = prompt("rate?(default: 10%)");
+  
+  const price = (inputPrice === "" || inputPrice === null) ? undefined : Number(inputPrice);
+  const amount = (inputAmount === "" || inputAmount === null) ? undefined : Number(inputAmount);
+  const rate = (inputRate === "" || inputRate === null) ? undefined : Number(inputRate);
+
+  console.log(calculateTotal(price, amount, rate));
+}
+
+</code></pre>
+<button id="func07" type="button"> Try Func07 </button>
+
+<h3>#8 How argument scope works (引数のスコープの仕組み)</h3>
+
+<h3>#9 Wrap in a function (処理の関数化)</h3>
+
+<h3>#10 Function declaration, expression and anonymous function (関数, 関数式および無名関数)</h3>
+
+<h4>1. Function declaration (関数宣言)</h4>
+<pre><code>
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+</code></pre>
+<p>
+  <code>function 関数名()</code> の形で定義する最も基本的な書き方。<br>
+  <strong>declaration</strong> n.(宣言)：プログラムに関数の存在を知らせること
+</p>
+<h5>特徴：巻き上げ（Hoisting）</h5>
+<p>
+  コードの上から順に読み込まれる際、関数宣言は先にメモリへ登録されるため、定義する行よりも<strong>前</strong>に呼び出すことができる。
+</p>
+
+<h4>2. Function expression (関数式)</h4>
+<pre><code>
+const greet = function(name) {
+  return `Hello, ${name}!`;
+};
+</code></pre>
+<p>
+  関数を値として変数（<code>const</code> や <code>let</code>）に代入する書き方。<br>
+  <strong>expression</strong> n.(式)：評価されて1つの値になるコードのまとまり
+</p>
+<h5>特徴：定義した行より後でしか使えない</h5>
+<p>
+  変数の代入として扱われるため、関数宣言と違って定義する行より<strong>前</strong>に呼び出すとエラーになる。
+</p>
+
+<h4>3. Anonymous function (無名関数)</h4>
+<pre><code>
+// 変数に代入する無名関数
+const sayHi = function() {
+  console.log("Hi!");
+};
+
+// ボタンのイベントなどに直接渡す無名関数
+btn.addEventListener('click', function() {
+  console.log("Clicked!");
+});
+</code></pre>
+<p>
+  <code>function()</code> のように<strong>関数名をつけない</strong>関数のこと。<br>
+  <strong>anonymous</strong> adj.(匿名の、名前のない)
+</p>
+<h5>主な使い道</h5>
+<p>
+  関数式として変数に入れるときや、一度しか使わないコールバック関数（addEventListenerの中身など）をその場で渡すときによく使われる。
+</p>
+
+
+
+<h3>#11 Arrow function (アロー関数)</h3>
+<pre><code>
+// Function declaration (関数宣言)
+function double(num) { return num * 2; }
+function multiple(a, b) { return a * b; }
+function greet() { return 'Hello!'; }
+function condition(num) {
+  if (num >= 80) { return 'A'; }
+  return 'not A';
+}
+
+// 関数式とアロー関数は代入文なので最後に;
+
+// Function expression and anonymous function (関数式・無名関数)
+const double = function(num) { return num * 2; };
+const multiple = function(a, b) { return a * b; };
+const greet = function() { return 'Hello!'; };
+const condition = function(num) {
+  if (num >= 80) { return 'A'; }
+  return 'not A';
+};
+
+// Arrow function (基本形)
+const double = (num) => { return num * 2; };
+const multiple = (a, b) => { return a * b; };
+const greet = () => { return 'Hello!'; };
+const condition = (num) => {
+  if (num >= 80) { return 'A'; }
+  return 'not A';
+};
+
+// Arrow function (省略形)
+const double = num => num * 2;
+const multiple = (a, b) => a * b;
+const greet = () => 'Hello!';
+const condition = num => {
+  if (num >= 80) { return 'A'; }
+  return 'not A';
+};
+</code></pre>
+
+
+<h4>Arrow functionで記述を省略できる条件</h4>
+
+<h5>引数の丸カッコ ( ) の省略</h5>
+<p>
+引数が<b>1つだけ</b>のとき<br>
+例: (num) =&gt; { ... }<br>
+ 引数なしの時 ( )や、2個以上(a, b) =&gt; のときは ( ) が必要<br>
+</p>
+  
+<h5>処理の波カッコ { } と returnの省略</h5>
+<p>
+関数の中の処理が<b>1行の式（値を返すだけ）</b>のとき<br>
+  例: num =&gt; num * 2<br>
+  2行以上の処理を書くときや、if文などを使うときは省略不可
+</p>
+
+
+<h3>#12 Higher-order functions and callback functions (関数を引数としてとる関数)</h3>
+<pre><code>
+
+// Function declaration
+function single(num) { return num * 1; }
+function double(num) { return num * 2; }
+function triple(num) { return num * 3; }
+
+// Arrow Function standard
+const single = (num) => { return num * 1; };
+const double = (num) => { return num * 2; };
+const triple = (num) => { return num * 3; };
+
+// Arrow Function shorthand
+const single = num => num * 1;
+const double = num => num * 2;
+const triple = num => num * 3;
+
+const calc = (num, func) => { return func(num); };
+
+const result_1 = calc(20, single);  // return 20
+const result_2 = calc(20, double);  // return 40
+const result_3 = calc(20, triple);  // return 60
+</code></pre>
+
+<h5>解説</h5>
+<p>
+const calc = (num, func) => { return func(num); };<br>
+calc(20, single) のように関数を呼び出すとき<br>
+変数 num には 20<br>
+変数 func には <b>single という関数そのもの</b> が渡される。<br>
+そのため、calc の中で書かれている func(num) は<br>
+実行される瞬間に single(20) というコードに変身して動く。<br>
+渡す関数を double に変えれば double(20) に、triple に変えれば triple(20) になり<br>
+外枠の calc を書き換えることなく計算の中身だけを自由に差し替えることができる。<br>
+<br>
+ここでの func とは <b>あとで渡される関数のあだ名(仮の受け皿)</b>となる。<br>
+calc(20, double) と呼んだ瞬間だけ、func というあだ名が double に置き換わるため<br>
+func(num) が double(20) として動き出す。
+</p>
+
+  </main>
+
+<footer> </footer>
+</body>
+
+</html>
