@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Git / GitHub Remote | MyProject</title>
+  <title>Git/GitHub_Remote | MyProject</title>
   <link rel="icon" href="images/icon.png">
  
   <link rel="stylesheet" href="css/style.css">
@@ -43,10 +43,22 @@ git log --oneline
 <h3>Sec05 Using the git remote command (git remoteコマンドを使ってみよう)</h3>
 <pre><code>
 git remote add origin https://github.com/userName/directoryName.git
+git remote -v
+  origin  https://github.com/userName/directoryName.git (fetch)
+  origin  https://github.com/userName/directoryName.git (push)
+
+git push -u origin main
 </code></pre>
 <h5>解説</h5>
 <p>
-  
+ローカルリポジトリとリモートリポジトリ（GitHub）を紐づけるコマンド。<br>
+<b>origin</b>：長いURLの代わりに使う、リモートリポジトリの登録名（あだ名）。<br>
+<b>repositoryName</b>：プロジェクトフォルダ、ローカルおよびリモート双方のリポジトリ名<br>
+<b>git remote -v</b>：現在登録されているリモートリポジトリのURL（fetch用とpush用）を確認するコマンド<br>
+<b>git push -u origin main</b><br> 
+ローカルリポジトリのコミット履歴を、リモートリポジトリ（GitHub）へアップロードして反映させるコマンド。<br>
+  <b>-u (--set-upstream)</b>：ローカルの main ブランチと、リモートの origin/main を紐づけるオプション。<br>
+  初回に -u をつけて実行しておけば、2回目以降は <b>git push</b> だけで送信できるようになる。
 </p>
 <h3>Sec06 Using the git push command (git pushコマンドを使ってみよう)</h3>
 
