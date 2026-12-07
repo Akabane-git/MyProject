@@ -8,18 +8,37 @@ html, body { margin: 0; padding: 0; }
 body { padding-bottom: 30vh;}
 /* vh: Viewport Height 見える部分の表示に30%分の余白を一番下に作る */
 
-h1 { margin-left: 8px; } 
-h2 { margin-left: 16px;}
-h3 {
-  margin-left: 24px;
-  padding-bottom: 0;
-  margin-bottom: 0;
+h1 {
+  margin:  6px 0 0 4px;  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 6px 0 0 4px; /* 枠内の余白設定: 同上: 上から右回り */
+} 
+h2 {
+    margin:  6px 0 0 8px;  /* 枠位置の設定: ↑→↓←の設定 */
+    padding: 6px 0 0 8px; /* 枠内の余白設定: 同上: 上から右回り */
 }
-h4::before { content: "◆ "; }
+h3 {
+    margin:  0 0 0 16px;  /* 枠位置の設定: ↑→↓←の設定 */
+    padding: 0 0 0 8px; /* 枠内の余白設定: 同上: 上から右回り */
+}
+h3 + p {
+  margin:  0 14px 8px 16px;  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0 14px 8px 8px;     /* 枠内の余白設定: ↑→↓←の設定 */
+}
+h4::before {
+  content: "◆ ";
+   font-size: 0.7em;       /* h4の文字サイズに対して70%の大きさに縮小 */
+  vertical-align: middle; /* 文字の上下位置が真ん中で綺麗に揃うように微調整 */
+color: blue;
+}
 h4 {
   margin:  6px 14px 2px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
   padding: 0 0 2px 0; /* 枠内の余白設定: 同上: 上から右回り */
   font-size: 1.1rem; /* ブラウザ標準(1rem)より少し大きくする */
+}
+h4 + p {
+  margin:  6px 14px 8px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0px 14px 0 22px;     /* 枠内の余白設定: ↑→↓←の設定 */
+  font-size: 0.90rem; /* ブラウザ標準(1rem)より少し大きくする */
 }
 h5 {
   margin: 6px 14px 0 32px;  /* 枠位置の設定: 上右下左の右回り設定 */
@@ -37,7 +56,6 @@ code.hljs {
   margin:  6px 14px 0 24px;  /* 枠位置の設定: ↑→↓←の設定 */
   padding: 0 14px 0 14px;    /* 枠内の余白設定: 同上: 上から右回り */
   background: rgba(245, 245, 245, 0.568);
-
   border-radius: 8px;
   tab-size: 2;
   overflow-x: auto;
@@ -74,10 +92,20 @@ header nav ul {
   display: solid;
   gap: 16px;
 }
+nav{
+  h2{
+  margin: 0 0 0 8px; /* 枠位置の設定: 上右下左の右回り設定 */
+  padding: 0 0 0 8px; /* 枠内の余白設定: 同上 */    
+  }
+  ul{
+      margin: 0 0 0 20px; /* 枠位置の設定: 上右下左の右回り設定 */
+  padding: 0 0 0 20px; /* 枠内の余白設定: 同上 */    
+  }
+}
 
 .footer {
   padding: 16px;
-  border-radius: 20%;
+  border-radius: 50%;
   position: fixed; /* 修理ではなく「固定」の意味 */   
   right: 32px;  /* browser右端から32pxの位置に配置 */
   bottom: 32px; /* browser下端から32pxの位置に配置 */

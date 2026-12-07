@@ -1,5 +1,4 @@
-C:\Users\user\Desktop\MyPoject\js\gitremote.js
-// js\gitremote.js
+// C:\Users\user\Desktop\MyPoject\js\gitremote.js
 
 const TITLE = "Git/GitHub入門 リモート編";
 let step = 0; // ++step で 1 から始まるように 0 スタートにしておくと便利！
