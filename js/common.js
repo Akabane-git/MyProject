@@ -29,6 +29,7 @@ if (header) {
         <li><a href="index.html">Index</a></li>
         <li><a href="jsgrammar.html">JavaScript Grammar</a></li>
         <li><a href="jsfunction.html">JavaScript function</a></li>
+        <li><a href="jssample.html">JavaScript Sample</a></li>
         <li><a href="github.html">GitHub</a></li>
       </ul>
     </nav>
@@ -39,7 +40,9 @@ if (header) {
  ├─ index.html
  ├─ jsgrammar.html
  ├─ jsfunction.html
+ ├─ jssample.html
  ├─ github.html
+ │
  ├─ images
  │   ├─ forest.png
  │   └─ icon.png
@@ -47,6 +50,7 @@ if (header) {
  │   ├─ style.css
  │   ├─ jsgrammar.css 
  │   ├─ jsfunction.css 
+ │   ├─ jssample.css 
  │   ├─ github.css 
  │   ├─ index.css
  │   └─ grid.css
@@ -54,6 +58,7 @@ if (header) {
      ├─ common.js 
      ├─ jsgrammar.js 
      ├─ jsfunction.js 
+     ├─ jssample.js 
      ├─ github.js 
      └─ main.js
 </code></pre>`;
