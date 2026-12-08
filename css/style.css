@@ -53,14 +53,16 @@ h5 + p {
 pre { margin: 0; padding: 0; }
 code.hljs {
   display: block;
-  margin:  0px 14px 0 24px;  /* 枠位置の設定: ↑→↓←の設定 */
-  padding: 0 14px 0 14px;    /* 枠内の余白設定: 同上: 上から右回り */
+  margin: 0px 14px 0 24px;  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 12px 14px;        /* 上下にも12pxの余白を追加（左右は14px） */
+  line-height: 1.5;          /* 行間を広げる（1.5〜1.8の間でお好みに調整） */
   background: rgba(245, 245, 245, 0.568);
   border-radius: 8px;
   tab-size: 2;
   overflow-x: auto;
   font-family: Consolas, Monaco, "Cascadia Code", monospace;
 }
+
 p {
   margin:  6px 14px 4px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
   padding: 0px 14px 0 0;     /* 枠内の余白設定: ↑→↓←の設定 */

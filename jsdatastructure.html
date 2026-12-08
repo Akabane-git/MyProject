@@ -1,0 +1,167 @@
+<!-- github.html -->
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>JS_Data Structure | MyProject</title>
+  <link rel="icon" href="images/icon.png">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/jsdatastructure.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/jsdatastructure.js" defer></script>
+
+</head>
+
+<body>
+  <header> </header> <!-- common.jsより読み込み -->
+  <main>
+
+    <h2>JavaScript Data Structure</h2>
+    <h3>Array_01</h3>
+    <pre><code>
+const scores = [
+  70,
+  90,
+  80,
+  85,
+];
+console.log(scores);
+console.log(scores[2]);
+console.log(scores.length);
+scores[1] = 95;
+console.log(scores);
+scores.push(65, 72);
+
+for (let i = 0; i &lt; scores.length; i++) {
+  console.log(scores[i])
+}
+scores.forEach( (score) => { console.log(score) } );
+scores.forEach( (score, index) => { console.log(`${index}: ${score}`) } );
+
+scores.forEach();            // 各要素を順に取り出す命令
+                () => {}     // アロー関数: ( データ )を{ 処理 }へ
+scores.forEach( () => {} );  // アロー関数の追加
+scores.forEach( () => {
+    // scores' element
+} );
+scores.forEach( (score) => {  // Parameter(仮引数) 宣言不要
+    console.log(score)       
+} );
+
+scores.forEach( (score, index) => {
+    console.log(`${index}: ${score}`);       
+} );
+
+// console output
+▼ (4) [70, 90, 80, 85]
+  0: 70
+  1: 90
+  2: 80
+  3: 85
+  length: 4
+  ▶ [[Prototype]]: Array(0)
+</code></pre>
+    <br>
+
+    <h3>Array_02</h3>
+    <pre><code>const scores = [];
+scores.push(
+  70,
+);
+scores.push(
+  90,
+  80,
+  85,
+);
+
+let sum = 0;
+
+scores.forEach( (score, index) => {
+  sum += score;
+  console.log(`${index}: ${score}`);
+} );
+
+console.log(`Sum: ${sum}`);
+console.log(`Average: ${sum / scores.length}`);
+
+// components
+const
+= [];
+.push();
+let
+.forEach();
+() => {}
+sum += score === sum = sum + score
+.log();
+`Literal  ${} `
+.length
+</code></pre>
+    <p>
+      scores.forEach( (score, index) => { ... } ); の scoreや indexに意味はない<br>
+      何かこの名前に機能があるわけではなく、単なる仮引数の名前<br>
+      Array.ForEach(); と書いたときに動作する順番を利用して<br>
+      0: 70という表示をしているに過ぎない
+    </p>
+    <br>
+
+    <h3>Object_01</h3>
+    <pre><code>
+const scores = {
+  math: 80,
+  english: 90,
+};
+
+scores.physics = 70;
+delete scores.english;
+scores.science = 60;
+
+const entries = Object.entries(scores);
+entries.forEach( (prop) => {
+  console.log(` ${prop[0]}: ${prop[1]} `);  
+} );
+
+console.log('console.log(scores); ');
+console.log(scores); 
+console.log('console.log(scores.math);');
+console.log(scores.math);
+</code>
+  </pre>
+    <br>
+
+    <h3>Object_02</h3>
+
+    <pre>
+  <code>
+const scores = {
+  math: 80,
+  english: 90,
+};
+scores.physics = 70;
+scores.science = 60;
+delete scores.english;
+
+const entries = Object.entries(scores);
+
+entries.forEach( (prop) => {
+  console.log(` ${prop[0]}: ${prop[1]} `);  
+} );
+
+  </code>
+</pre>
+
+
+
+  </main>
+
+  <footer> </footer> <!-- common.jsより読み込み -->
+
+
+
+</body>
+
+</html>

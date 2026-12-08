@@ -25,14 +25,18 @@ if (header) {
   <h1>My Project</h1>
     <nav style="display: inline-block; vertical-align: top; margin-right: 32px;">
     <h2>Content</h2>
-      <ul>
+    <ul>
         <li><a href="index.html">Index</a></li>
         <li><a href="jsgrammar.html">JavaScript Grammar</a></li>
         <li><a href="jsfunction.html">JavaScript function</a></li>
+        <li><a href="jsdatastructure.html">JavaScript Data Structure</a></li>
         <li><a href="jssample.html">JavaScript Sample</a></li>
         <li><a href="github.html">GitHub</a></li>
+        <li style="list-style: none;">
+          <button id="console-btn" style="margin-top: 16px; padding: 6px 12px; cursor: pointer;"> Console </button>
+        </li>
       </ul>
-    </nav>
+   </nav>
 <pre style="display: inline-block; vertical-align: top; margin-top: 0;">
 <code>MyProject
  ├─ README.md
@@ -40,6 +44,7 @@ if (header) {
  ├─ index.html
  ├─ jsgrammar.html
  ├─ jsfunction.html
+ ├─ jsdatastructure.html
  ├─ jssample.html
  ├─ github.html
  │
@@ -50,6 +55,7 @@ if (header) {
  │   ├─ style.css
  │   ├─ jsgrammar.css 
  │   ├─ jsfunction.css 
+ │   ├─ jsdatastructure.css 
  │   ├─ jssample.css 
  │   ├─ github.css 
  │   ├─ index.css
@@ -58,11 +64,19 @@ if (header) {
      ├─ common.js 
      ├─ jsgrammar.js 
      ├─ jsfunction.js 
+     ├─ jsdatastructure.js 
      ├─ jssample.js 
      ├─ github.js 
      └─ main.js
 </code></pre>`;
+
+document.getElementById('console-btn').addEventListener('click', () => {
+  alert('F12 または Ctrl + Shift + J でコンソールが開きます');
+});
+
+
 }
+
 
 // <footer> </footer> に自動挿入
 const footer = document.querySelector('footer');
