@@ -115,7 +115,7 @@ oneline   // ◀ Option: 1コミットを1行（IDとメッセージのみ）に
 </pre>
 
 
-    <h3>Sec02_03 .gitignore, README.md</h3>
+    <h3>Sec02_03 .gitignore, README.md, etc...</h3>
     <h4>.gitignore</h4>
     <p>
       .(ドット)gitignore(git ignore(無視))<br>
@@ -133,119 +133,153 @@ oneline   // ◀ Option: 1コミットを1行（IDとメッセージのみ）に
       サイトの目的・使用技術・構成などを他者に伝えるために使う
     </p>
 
-<h3>Sec02_04 Summary of Local Environment（ローカル環境の完了）</h3>
+    <h4>Q key / Esc key（ターミナルの閲覧・編集モードからの脱出）</h4>
+    <p>
+      <b>・閲覧モード（ページャー）からの脱出：q キー</b><br>
+      　画面下に : や (END) が表示されて入力を受け付けなくなった状態<br>
+      　（ページャー／閲覧モード）を終了して元のプロンプトへ戻るキー<br>
+      　git log や git config --list などで出力が長くなるときに起こる<br>
+      　※q は quit(辞める・終了する)の略<br>
+      <br>
+      <b>・編集モード（Vimエディタ）からの脱出：Esc → :wq または :q!</b><br>
+      　1. まず <b>Esc キー</b> を押して「入力モード（INSERT）」を解除する<br>
+      　2. 保存して終了する場合は <b>:wq</b>（write &amp; quit）を入力して Enter<br>
+      　3. 保存せず強制終了する場合は <b>:q!</b>（quit!）を入力して Enter<br>
+      　git commit 実行時に -m オプションを付け忘れると<br>
+      　ターミナル内でテキストエディタ（Vim）が自動起動が起きたりしたときに使える<br>
+
+    </p>
+
+    <h3>Sec02_04 Summary of Local Environment（ローカル環境の完了）</h3>
+    <p>
+      ローカル環境（自分のPC内）でのGit設定および履歴管理の準備はここで完了<br>
+      自分のPC内だけでバージョン管理を行う場合は、ここまでの手順のみで完結する<br>
+      以降、このローカルリポジトリをオンライン上のWebサービス GitHub（Remote Repository）へ接続し<br>データのアップロードやWeb公開を行うフェーズへ進む
+    </p>
+
+
+    <h3>Sec03_01 Sign up for GitHub</h3>
+    <p>
+      <b>作業場所：Browser</b> ( https://github.com )<br>
+      ネット上にコードを保存・公開するためのWebサービス GitHubに登録<br>
+      ここではWeb上の入力フォーム（Sign up）に、ユーザー名・E-mail・パスワードを登録する<br>
+      E-mailは、ローカル環境で設定したものと一致させる
+    </p>
+
+    <h3>Sec03_02 Create Remote Repository</h3>
+    <p>
+      <b>作業場所：Browser</b> ( https://github.com )<br>
+      GitHubにログインし、New repositoryから今回のプロジェクト用の空の保管庫を作成<br>
+      作成する際はローカルのRoot Directoryと名前を合わせておく(ここではMyProjectとする)<br>
+      作成後に画面に表示されるコマンド一覧は後で使用するので、何らかの保存をしておく<br>
+    </p>
+
+    <h3>Sec03_01 Sign up for GitHub</h3>
+    <p>
+      <b>作業場所：Browser</b> ( https://github.com )<br>
+      ネット上にコードを保存・公開するためのWebサービス GitHubに登録<br>
+      ここではWeb上の入力フォーム（Sign up）に、ユーザー名・E-mail・パスワードを登録する<br>
+      E-mailは、ローカル環境で設定したものと一致させる
+    </p>
+
+    <h3>Sec03_02 Create Remote Repository</h3>
+    <p>
+      <b>作業場所：Browser</b> ( https://github.com )<br>
+      GitHubにログインし、New repositoryから今回のプロジェクト用の空の保管庫を作成<br>
+      作成する際はローカルのRoot Directoryと名前を合わせておく(ここではMyProjectとする)<br>
+      作成後に画面に表示されるコマンド一覧は後で使用するので、何らかの保存をしておく<br>
+    </p>
+
+    <h3>Sec03_03 Connect Local to Remote</h3>
+    <p>
+      <b>作業場所：VSCode ターミナル</b> （Windows PowerShell）<br>
+      アドレスの内容が自身のものと正しいかを確認してターミナルに下記を入力する<br>
+      この作業は、LocalとRemoteの紐づけ登録となり基本一回のみ
+    </p>
+    <pre>
+  <code>
+// Command
+git remote add origin https://github.com/userName/MyProject.git
+git remote -v
+  origin  https://github.com/userName/MyProject.git (fetch)
+  origin  https://github.com/userName/MyProject.git (push)
+
+// explanation
+git remote add origin https:  // ◀ GitHub内の MyProject.git をorigin名で登録
+git     // ◀ git programを扱うCommand
+remote  // ◀ git program内のremoteに関する操作のSubCommand
+v       // ◀ -v = --verbose(詳細表示)の略で、登録された接続先URLとSubCommandの確認
+  </code>
+</pre>
+
+
+    <h3>Sec03_04 Initial & Subsequent Pushes to Remote</h3>
+    <p>
+      <b>作業場所：VSCode ターミナル</b> （Windows PowerShell）<br>
+    </p>
+    <pre>
+  <code>
+// Upload ( = push ) ※ 初回のみ
+git push -u origin main  // ◀ -uが重要だが割愛(初回のこういうものと今はそうする)
+
+// Upload ( = push ) ※ 2回目以降
+git status
+git add .
+git commit -m "Commit Message"
+git push
+
+// Download ( = pull )
+// Remote Originからの Download & ローカルの更新（状況別の2パターン）
+// ① PCに Root Directory ごとない場合（初回・丸ごと複製）
+git clone https://github.com/userName/MyProject.git  // ◀ ※Publicまたは閲覧権限がある前提
+
+// ② すでに Root Directory があり、よそで行われた配下の更新を取り込む場合
+git pull
+  </code>
+</pre>
+
+
+
+<h3>Sec04_00 Prerequisites for GitHub Pages <small style="color: gray;">(GitHub Pagesの前提状態)</small></h3>
+
+<h4>外部設定環境等 <small style="color: gray; font-weight: normal;">(Webページ作成・コードの要件)</small></h4>
 <p>
-  ここまでで、ローカル環境（自分のPC内）でのGit設定および履歴管理の準備は完了と<br>
-  自分のPC内だけでバージョン管理を行う場合は、ここまでの手順のみで完結する<br>
-  以降、このローカルリポジトリをオンライン上のWebサービス GitHub（Remote Repository）へ接続し<br>データのアップロードやWeb公開を行うフェーズへ進む
+  1. <b>[Web操作]</b> GitHubのアカウント登録が完了し、ログインできる状態であること<br>
+  3. <b>[PowerShell]</b> PCにGitがインストール済みで、初期設定が完了していること<br>
+  4. <b>[PowerShell]</b> ローカルの作業フォルダで git init済みかつリモートとの紐づけが完了していること
+</p>
+
+<h4>内部設定 <small style="color: gray; font-weight: normal;">(Webページ作成・コードの要件)</small></h4>
+<p>
+  1. <b>[VSCode]</b> ルートディレクトリ（一番上の階層）直下に、トップページとなる <b>index.html</b> が配置されていること<br>
+  2. <b>[VSCode]</b> CSS等の読み込みが <b>相対パス</b>（例：css/style.css）で記述されていること（先頭に /をつけない）<br>
+  3. <b>[PowerShell]</b> 作成したWebページのファイル一式が、ローカルの mainからリモートの originへ Push済みであること
+</p>
+
+
+<h3>Sec04_01 Public化とGitHub Pagesの設定 <small>(PrivateからPublic、そしてWeb公開へ)</small></h3>
+
+<h4>1. リポジトリのPublic（公開）化 <small>(GitHub Pagesのロック解除)</small></h4>
+<p>
+  無料プランでGitHub Pagesを利用するには、ソースコードの保管庫（リポジトリ）を「Public」にする必要がある<br>
+  ※この段階ではコードが公開されるだけで、まだWebサイト（ホームページ）としては閲覧できない<br>
+  1. <b>[Web操作]</b> GitHubの対象リポジトリ上部にある <b>Settings</b> タブをクリック<br>
+  2. <b>[Web操作]</b> 左メニューの <b>General</b> 画面を一番下までスクロールし、<b>Danger Zone</b> エリアを探す<br>
+  3. <b>[Web操作]</b> 「Change repository visibility」の右側にある <b>Change visibility</b> → <b>Change to public</b> をクリック<br>
+  4. <b>[Web操作]</b> 確認画面の指示に従ってボタンを押下（必要に応じて認証）し、Publicへの変更を確定させる
+</p>
+
+<h4>2. GitHub Pagesの有効化とURL発行 <small>(Webサイトとしての公開)</small></h4>
+<p>
+  Publicにしたリポジトリ内の index.html を、実際のWebページとしてインターネット上に配信する設定<br>
+  1. <b>[Web操作]</b> 引き続き Settings 画面の左メニューから <b>Pages</b> をクリック<br>
+  2. <b>[Web操作]</b> 「Build and deployment」の Branch 項目で、プルダウンを <b>None</b> から <b>main</b> に変更<br>
+  3. <b>[Web操作]</b> フォルダが <b>/ (root)</b> になっていることを確認し、<b>Save</b> ボタンをクリック<br>
+  4. <b>[Web操作]</b> 1〜3分ほど待ってからページを再読み込み（F5）すると、画面上部に公開URL（<b>https://github.io</b>）が表示される
 </p>
 
 
 
-
-    <h3>Sec03 Sign up for GitHub</h3>
-    <p>
-      <b>作業場所：Browser</b> ( https://github.com )<br>
-      ネット上にコードを保存・公開するためのWebサービス「GitHub」に無料登録する。<br>
-      ここでの作業はブラウザから https://github.com へ接続し、アカウントを作成するのみ<br>
-      ※ここで決めた userNameと mailAddressは次の設定で使う
-    </p>
-
-
-
-    <h3>【実践1】GitHub上に保管場所（リモートリポジトリ）を作る（ブラウザ）</h3>
-    <p>
-      <b>作業場所：ブラウザ（github.com）</b> ※プロジェクト（作品）ごとに1回<br>
-      GitHubにログインし、<b>New repository</b> から今回のプロジェクト用の空の保管庫を作成する。<br>
-      作成後に画面に表示されるURL（<code>https://github.com</code>）をコピーしておく。
-    </p>
-
-    <h3>【実践2】自分のPCで履歴を記録する（VSCodeターミナル・Gitの領域）</h3>
-    <p>
-      <b>作業場所：VSCode ターミナル（PowerShell）</b><br>
-      まだインターネットには繋がず、自分のPCの中（ローカル）だけで変更履歴を確定させる。
-    </p>
-
-
-
-    <h3>【実践3】自分のPCとGitHubを繋いで送信する（VSCodeターミナル・GitHub連携）</h3>
-    <p>
-      <b>作業場所：VSCode ターミナル（PowerShell）</b><br>
-      【実践1】でコピーしたGitHubのURLを自分のPCに登録（紐づけ）し、履歴データをネット上へアップロードする。
-    </p>
-    <pre>
-  <code>
-git remote add origin https://github.com/userName/directoryName.git
-git remote -v
-  origin  https://github.com/userName/directoryName.git (fetch)
-  origin  https://github.com/userName/directoryName.git (push)
-
-git push -u origin main
-  </code>
-</pre>
-
-    <h3>【実践4】GitHub PagesでWebサイトとして公開する（ブラウザ）</h3>
-    <p>
-      <b>作業場所：ブラウザ（github.com）</b><br>
-      対象リポジトリの <b>Settings</b> ＞ <b>Pages</b> を開き、Branchを <b>main</b> に設定して保存（Save）すると、公開用URLが発行される。
-    </p>
-
-
-    <h3>Sec01 Git.comそのものへの登録</h3>
-    <p>
-
-    </p>
-
-    <h3>Sec03 Setting up a local repository (ローカルリポジトリを設定しよう)</h3>
-
-    <h3>Sec04 Understanding the workflow (作業の流れを確認しよう)</h3>
-
-
-    <pre>
-      <code>
-git remote add origin https://github.com/userName/directoryName.git
-git remote -v
-  origin  https://github.com/userName/directoryName.git (fetch)
-  origin  https://github.com/userName/directoryName.git (push)
-
-git push -u origin main
-      </code>
-    </pre>
-
-    <h5>解説</h5>
-    <p>
-      ローカルリポジトリとリモートリポジトリ（GitHub）を紐づけるコマンド。<br>
-      <b>origin</b>：長いURLの代わりに使う、リモートリポジトリの登録名（あだ名）。<br>
-      <b>repositoryName</b>：プロジェクトフォルダ、ローカルおよびリモート双方のリポジトリ名<br>
-      <b>git remote -v</b>：現在登録されているリモートリポジトリのURL（fetch用とpush用）を確認するコマンド<br>
-      <b>git push -u origin main</b><br>
-      ローカルリポジトリのコミット履歴を、リモートリポジトリ（GitHub）へアップロードして反映させるコマンド。<br>
-      <b>-u (--set-upstream)</b>：ローカルの main ブランチと、リモートの origin/main を紐づけるオプション。<br>
-      初回に -u をつけて実行しておけば、2回目以降は <b>git push</b> だけで送信できるようになる。
-    </p>
-    <h3>Sec06 Using the git push command (git pushコマンドを使ってみよう)</h3>
-
-    <h3>Sec07 Checking the repository on GitHub (GitHubでリポジトリを確認していこう)</h3>
-
-    <h3>Sec08 Creating a new commit on GitHub (GitHubで新しいコミットを作ってみよう)</h3>
-
-    <h3>Sec09 Using the git fetch command (git fetchコマンドを使ってみよう)</h3>
-
-    <h3>Sec10 Completing repository synchronization (リポジトリの同期を完了させよう)</h3>
-
-    <h3>Sec11 Understanding pull requests (プルリクエストについて理解しよう)</h3>
-
-    <h3>Sec12 Creating a pull request (プルリクエストを作ってみよう)</h3>
-
-    <h3>Sec13 Reviewing pull request details (プルリクエストの詳細を確認しよう)</h3>
-
-    <h3>Sec14 Updating the local repository (ローカルリポジトリを更新しよう)</h3>
-
-    <h3>Sec15 Downloading a repository on macOS (macOSでリポジトリをダウンロードしよう)</h3>
-
-    <h3>Sec16 Downloading a repository on Windows (Windowsでリポジトリをダウンロードしよう)</h3>
-
-    <h3>Sec17 Deleting a remote repository (リモートリポジトリを削除してみよう)</h3>
   </main>
 
   <footer> </footer> <!-- common.jsより読み込み -->

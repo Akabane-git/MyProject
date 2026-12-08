@@ -21,7 +21,7 @@ h3 {
     padding: 0 0 0 8px; /* 枠内の余白設定: 同上: 上から右回り */
 }
 h3 + p {
-  margin:  0 14px 8px 16px;  /* 枠位置の設定: ↑→↓←の設定 */
+  margin:  0 14px 16px 16px;  /* 枠位置の設定: ↑→↓←の設定 */
   padding: 0 14px 8px 8px;     /* 枠内の余白設定: ↑→↓←の設定 */
 }
 h4::before {
@@ -36,8 +36,8 @@ h4 {
   font-size: 1.1rem; /* ブラウザ標準(1rem)より少し大きくする */
 }
 h4 + p {
-  margin:  6px 14px 8px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
-  padding: 0px 14px 0 22px;     /* 枠内の余白設定: ↑→↓←の設定 */
+  margin:  6px 14px 8px 24px;  /*   枠位置の設定: ↑→↓←の設定 */
+  padding: 0px 14px 0 22px;    /* 枠内の余白設定: ↑→↓←の設定 */
   font-size: 0.90rem; /* ブラウザ標準(1rem)より少し大きくする */
 }
 h5 {
@@ -53,7 +53,7 @@ h5 + p {
 pre { margin: 0; padding: 0; }
 code.hljs {
   display: block;
-  margin:  6px 14px 0 24px;  /* 枠位置の設定: ↑→↓←の設定 */
+  margin:  0px 14px 0 24px;  /* 枠位置の設定: ↑→↓←の設定 */
   padding: 0 14px 0 14px;    /* 枠内の余白設定: 同上: 上から右回り */
   background: rgba(245, 245, 245, 0.568);
   border-radius: 8px;
@@ -62,10 +62,20 @@ code.hljs {
   font-family: Consolas, Monaco, "Cascadia Code", monospace;
 }
 p {
-  margin:  6px 14px 8px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
+  margin:  6px 14px 4px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
   padding: 0px 14px 0 0;     /* 枠内の余白設定: ↑→↓←の設定 */
   font-size: 0.90rem; /* ブラウザ標準(1rem)より少し大きくする */
 }
+P+h3{
+  margin-top: 16px;
+  padding-top: 8px;
+}
+small {
+  color: gray;
+  font-weight: normal;
+}
+
+
 /*  */
 button {
   all: unset;             /* 全部リセット */
@@ -110,9 +120,6 @@ nav{
   right: 32px;  /* browser右端から32pxの位置に配置 */
   bottom: 32px; /* browser下端から32pxの位置に配置 */
 }
-
-
-
 
 .message {
   width: 300px;
