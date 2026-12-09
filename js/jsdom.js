@@ -18,28 +18,66 @@ const btnSec02 = document.querySelector('#sec02');
 if (btnSec02) {
   btnSec02.addEventListener('click', () => {
     console.log('Clicked');
+    const target = document.querySelector('#btnSec03');
+    if (target) {
+      btnSec02.textContent = target.textContent;
+    }
   });
 }
+
 
 // Sec03: textContentを使ってみよう
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
 Text Content
 `);
 
+const btnSec03Event = document.querySelector('#btnSec03');
+if (btnSec03Event) {
+  btnSec03Event.addEventListener('click', () => {
+      btnSec03Event.textContent = 'こんにちは';
+      console.log('Hello -> こんにちは');
+  });
+}
+
 // Sec04: classListでスタイルを操作してみよう
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
 Class List
 `);
+
+const btnSec04Event = document.querySelector('#btnSec04');
+if (btnSec04Event) {
+  btnSec04Event.addEventListener('click', () => {
+      btnSec04Event.classList.add('pink-bg', 'red-border');
+      btnSec04Event.classList.remove('green-color');
+  });
+}
 
 // Sec05: classListでスタイルを切り替えよう
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
 Class Toggle
 `);
 
+const textSec05 = document.querySelector('#btnSec05_01');
+const btnSec05 = document.querySelector('#btnSec05_02');
+if (textSec05 && btnSec05) {
+  btnSec05.addEventListener('click', () => {
+    textSec05.classList.toggle('pink-bg');
+  });
+}
+
+
 // Sec06: querySelectorAll()で複数の要素を取得しよう
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
 Query Selector All
 `);
+
+const sec06Btn = document.querySelector('#sec06Btn');
+const sec06Items = document.querySelectorAll('#sec06Ul li');
+if (sec06Btn && sec06Items.length > 0) {
+  sec06Btn.addEventListener('click', () => {
+    sec06Items.forEach( (it) => {it.textContent = '変更';} );
+  });
+}
 
 // Sec07: より複雑なセレクターを使ってみよう
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
@@ -61,10 +99,39 @@ console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
 Add & Remove
 `);
 
+const sec10UlEvent = document.querySelector('#sec10Ul');
+const sec10BtnEvent = document.querySelector('#sec10Btn');
+if (sec10BtnEvent && sec10UlEvent) {
+  sec10BtnEvent.addEventListener('click', () => {
+    const liElement = document.createElement('li');
+    liElement.textContent = 'Hanako';
+    sec10UlEvent.appendChild(liElement);
+
+    if(confirm('Sure?') === true){
+      const secondLi = sec10UlEvent.children[1];
+      if (secondLi) { secondLi.remove(); }
+    }
+  });
+}
+
+
 // Sec11: フォーム部品の値にアクセスしてみよう
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
 Form Input
 `);
+
+const sec11 = document.querySelector('#sec11');
+const sec11Btn = document.querySelector('#sec11Btn');
+if(sec11Btn){
+  sec11Btn.addEventListener('click', () => {
+    const inputValue = sec11.querySelector('input').value;
+    const inputText = sec11.querySelector('textarea').value;
+    alert(`
+      ${inputValue}
+      ${inputText}
+      `);
+  });
+}
 
 // Sec12: ドロップダウンリストの値にアクセスしよう
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]

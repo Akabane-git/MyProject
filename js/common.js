@@ -38,8 +38,8 @@ if (header) {
         </li>
       </ul>
    </nav>
-<pre style="display: inline-block; vertical-align: top; margin-top: 0;">
-<code>MyProject
+  <pre style="display: inline-block; vertical-align: top; margin-top: 0;">
+  <code>MyProject
  ├─ README.md
  ├─ .gitignore
  ├─ index.html
@@ -72,11 +72,13 @@ if (header) {
      ├─ jssample.js 
      ├─ github.js 
      └─ main.js
-</code></pre>`;
+     </code>
+     </pre>
+`;
 
-document.getElementById('console-btn').addEventListener('click', () => {
-  alert('F12 または Ctrl + Shift + J でコンソールが開きます');
-});
+  document.getElementById('console-btn').addEventListener('click', () => {
+    alert('F12 または Ctrl + Shift + J でコンソールが開きます');
+  });
 
 
 }

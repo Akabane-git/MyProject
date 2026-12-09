@@ -17,7 +17,7 @@
 </head>
 
 <body>
-  <header> </header> <!-- common.jsより読み込み -->
+  <header></header> <!-- common.jsより読み込み -->
   <main>
 
     <h2>JavaScript DOM: Document Object Model</h2>
@@ -36,6 +36,10 @@ const btnSec02 = document.querySelector('#sec02');
 if (btnSec02) {
   btnSec02.addEventListener('click', () => {
     console.log('Clicked');
+    const target = document.querySelector('#btnSec03');
+    if (target) {
+      btnSec02.textContent = target.textContent;
+    }
   });
 }
 
@@ -52,26 +56,119 @@ console
     </pre>
 
     <button style="margin-top: 0;" id="sec02"> OK </button>
-<br>
-<br>
+    <br>
+    <br>
 
     <section id="sec03">
       <h3>03. Text Content</h3>
 
+      <pre>
+  <code>
+&lt;p id="btnSec03"&gt; Hello &lt;/p&gt;
+
+const btnSec03Event = document.querySelector('#btnSec03');
+if (btnSec03Event) {
+  btnSec03Event.addEventListener('click', () => {
+      btnSec03Event.textContent = 'こんにちは';
+      console.log('Hello -> こんにちは');
+  });
+}
+
+// components
+document
+.querySelector('');
+.addEventListener('event', function);
+() => {}
+.textContent = '';
+console
+.log();
+  </code>
+</pre>
+
+      <p id="btnSec03"> Hello </p>
 
     </section>
+    <br>
+
 
     <section id="sec04">
       <h3>04. Class List</h3>
+      <pre>
+  <code>
+.ping-bg{ background: pink; }
+.red-border{ border: 2px solid red; }
+.green-color{ color: gleen; }
+
+const btnSec04Event = document.querySelector('#btnSec04');
+if (btnSec04Event) {
+  btnSec04Event.addEventListener('click', () => {
+      btnSec04Event.classList.add('pink-bg', 'red-border');
+      btnSec04Event.classList.remove('green-color');
+  });
+}
+
+&lt;p id="btnSec04" class="green-color"&gt; Hello &lt;/p&gt;
+  </code>
+</pre>
+
+      <p id="btnSec04" class="green-color"> Hello </p>
+
     </section>
+    <br>
 
     <section id="sec05">
       <h3>05. Class Toggle</h3>
+      <pre>
+  <code>
+&lt;p id="btnSec05_01"> Hello &lt;/p>
+&lt;button id="btnSec05_02"> OK &lt;/button>
+
+const textSec05 = document.querySelector('#btnSec05_01');
+const btnSec05 = document.querySelector('#btnSec05_02');
+
+if (textSec05 && btnSec05) {
+  btnSec05.addEventListener('click', () => {
+    textSec05.classList.toggle('pink-bg');
+  });
+}
+
+  </code>
+</pre>
+      <p id="btnSec05_01"> Hello </p>
+      <button id="btnSec05_02"> OK </button>
     </section>
+    <br>
 
     <section id="sec06">
       <h3>06. Query Selector All</h3>
+      <pre>
+  <code>
+&lt;ul id="sec06Ul">
+  &lt;li>Taro&lt;/li>
+  &lt;li>Jiro&lt;/li>
+  &lt;li>Saburo&lt;/li>
+&lt;/ul>
+&lt;button id="sec06Btn"> リスト変更 &lt;/button>
+
+const sec06Btn = document.querySelector('#sec06Btn');
+const sec06Items = document.querySelectorAll('#sec06Ul li');
+if (sec06Btn && sec06Items.length > 0) {
+  sec06Btn.addEventListener('click', () => {
+    sec06Items.forEach( (it) => {it.textContent = '変更';} );
+  });
+}
+  </code>
+</pre>
+
+      <ul id="sec06Ul">
+        <li>Taro</li>
+        <li>Jiro</li>
+        <li>Saburo</li>
+      </ul>
+      <button id="sec06Btn"> リスト変更 </button>
+
     </section>
+    <br>
 
     <section id="sec07">
       <h3>07. Complex Selectors</h3>
@@ -87,11 +184,69 @@ console
 
     <section id="sec10">
       <h3>10. Add &amp; Remove</h3>
+      <pre>
+  <code>
+&lt;ul id="sec10Ul">
+  &lt;li>Taro&lt;/li>
+  &lt;li>Jiro&lt;/li>
+  &lt;li>Saburo&lt;/li>
+&lt;/ul>
+&lt;button id="sec10Btn"> リスト追加 &lt;/button>
+
+const sec10UlEvent = document.querySelector('#sec10Ul');
+const sec10BtnEvent = document.querySelector('#sec10Btn');
+
+if (sec10BtnEvent && sec10UlEvent) {
+  sec10BtnEvent.addEventListener('click', () => {
+    const liElement = document.createElement('li');
+    liElement.textContent = 'Hanako';
+    sec10UlEvent.appendChild(liElement);
+
+    if(confirm('Sure?') === true){
+      const secondLi = sec10UlEvent.children[1];
+      if (secondLi) { secondLi.remove(); }
+    }
+  });
+}
+  </code>
+</pre>
+      <ul id="sec10Ul">
+        <li>Taro</li>
+        <li>Jiro</li>
+        <li>Saburo</li>
+      </ul>
+      <button id="sec10Btn"> リスト追加と削除 </button>
+
     </section>
+    <br>
 
     <section id="sec11">
       <h3>11. Form Input</h3>
+<pre>
+  <code>
+&lt;input type="text">&lt;br>
+&lt;textarea> &lt;/textarea>&lt;br>
+&lt;button id="sec11Btn"> OK &lt;/button>
+
+const sec11 = document.querySelector('#sec11');
+const sec11Btn = document.querySelector('#sec11Btn');
+if(sec11Btn){
+  sec11Btn.addEventListener('click', () => {
+    const inputValue = sec11.querySelector('input').value;
+    const inputText = sec11.querySelector('textarea').value;
+    alert(`
+      ${inputValue}
+      ${inputText}
+      `);
+  });
+}
+  </code>
+</pre>
+      <input type="text"><br>
+      <textarea> </textarea><br>
+      <button id="sec11Btn"> OK </button>
     </section>
+    <br>
 
     <section id="sec12">
       <h3>12. Select Box</h3>
