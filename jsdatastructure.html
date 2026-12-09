@@ -65,42 +65,94 @@ scores.forEach( (score, index) => {
   3: 85
   length: 4
   ▶ [[Prototype]]: Array(0)
-</code></pre>
+</code>
+  </pre>
     <br>
 
+
     <h3>Array_02</h3>
-    <pre><code>const scores = [];
-scores.push(
-  70,
-);
-scores.push(
-  90,
-  80,
-  85,
-);
+<pre>
+  <code>
+const scores = [];
+scores.push(70);
+scores.push(90, 80, 85);
+
+const first_01 = scores[0];
+const second_01 = scores[1];
+const third_01 = scores[2];
+const fourth_01 = scores[3];
+const [first_02, second_02, third_02, fourth_02] = scores;
+const [first_03, ...others] = scores; // first = 70, others[90, 80, 85] 
+
+// scores [70, 90, 80, 85]
+// .splice(index開始位置(その数), そこからの削除数, ...挿入したいもの複数可)
+scores.splice(2, 0, 77, 88); 
+// Scores [70, 90, 77, 88, 80, 85]
+scores.splice(2,2);  // Scores [70, 90, 80, 85] 開始位置と削除のみ
+
+const moreScores = [77, 88];
+const [first_04, ...others] = [...scores, ...moreScores];
 
 let sum = 0;
-
 scores.forEach( (score, index) => {
   sum += score;
   console.log(`${index}: ${score}`);
 } );
+console.log(`
+  Scores length: ${scores.length}
+  Sum: ${sum}
+  Average: ${sum / scores.length}
+`);
 
-console.log(`Sum: ${sum}`);
-console.log(`Average: ${sum / scores.length}`);
+const names_01 = ['Taro', 'Jiro', 'Saburo'];
+console.log(names_01.join('|'));
+
+const names_02 = 'Taro|Jiro|Sabro';
+console.log(names_02.split('|'));
+
+const prices =;
+const pricesWithTax_01 = [];
+prices.forEach( (price) => { pricesWithTax_01.push(price * 1.1) } );
+
+const pricesWithTax_02 = prices.map( (price) => { return price * 1.1 } );
+
+const priceOver150_01 = [];
+prices.forEach( (price) => { 
+  if(price >= 150){ priceOver150_01.push(price); }
+} );
+const priceOver150_02 = prices.filter( (price) => { return price >= 150 } );
+
+const nums = [10, 20, 30];
+const numsBackup = [...nums];  // スプレッド構文でリテラルそのものをコピー
+nums[0] = 99;
+console.log(nums);// [99, 20. 30]
+console.log(numsBackup); // [10, 20, 30]
+
+let start = 'Tokyo';
+let goal = 'Osaka';
+let temp ='';
+temp = start; start = goal; goal = temp;
+[goal, start] = [start, goal];
 
 // components
-const
-= [];
-.push();
-let
-.forEach();
-() => {}
-sum += score === sum = sum + score
-.log();
-`Literal  ${} `
-.length
-</code></pre>
+// const        : 再代入できない定数の宣言
+// = []         : 空の配列を作る
+// .push()      : 配列の末尾に要素を追加する
+// .splice()    : 配列の途中の要素を削除・追加する
+// let          : 再代入できる変数の宣言
+// .forEach()   : 配列の要素を1つずつ取り出して処理する
+// () => {}     : アロー関数（無名関数の短縮記法）
+// sum += score : sum = sum + score と同じ意味
+// console.log(): コンソールに値を出力する
+// `Literal ${}`: テンプレートリテラル（文字列の中に変数や計算式を埋め込む）
+// .length      : 配列の要素数（または文字列の文字数）を取得する
+// .join()      : 配列を結合して文字列にする
+// .split()     : 文字列を分割して配列にする
+// .map()       : 配列の各要素を加工して「新しい配列」を作る
+// .filter()    : 条件に合う要素だけを集めて「新しい配列」を作る
+  </code>
+</pre>
+
     <p>
       scores.forEach( (score, index) => { ... } ); の scoreや indexに意味はない<br>
       何かこの名前に機能があるわけではなく、単なる仮引数の名前<br>
@@ -137,19 +189,56 @@ console.log(scores.math);
 
     <pre>
   <code>
-const scores = {
-  math: 80,
-  english: 90,
+  const scores = {
+    math: 80,
+    english: 90,
+  };
+  scores.physics = 70;
+  scores.science = 60;
+  delete scores.english;
+
+  const entries = Object.entries(scores);
+  let sum = 0;
+  entries.forEach((prop) => {
+    sum += prop[1];
+    console.log(` ${prop} `);
+    console.log(` ${prop[0]}: ${prop[1]} `);
+  });
+  console.log(`
+  entries.length: ${entries.length}
+  Sum: ${sum}
+  Average: ${sum / entries.length}
+  `);
+
+// console output
+ math,80 
+ math: 80 
+ physics,70 
+ physics: 70 
+ science,60 
+ science: 60 
+
+  entries.length: 3
+  Sum: 210
+  Average: 70
+
+
+
+const scoresObj = {
+  Taro: 80,       // key: value
+  Jiro: 70,
+  Saburo: 90,
 };
-scores.physics = 70;
-scores.science = 60;
-delete scores.english;
+const moreScoresObj = {
+  Shiro: 77,
+  goro: 80,
+};
+const Taro = scoresObj.Taro;
+const Jiro = scoresObj.Jiro;
+const Saburo = scoresObj.Saburo;
+const {Taro, Jiro, Saburo} = scoresObj;  // keyに当てはまるValueをkeyを変数にして代入
+const { Taro, ...others } = { ...scoresObj, ...moreScoresObj };
 
-const entries = Object.entries(scores);
-
-entries.forEach( (prop) => {
-  console.log(` ${prop[0]}: ${prop[1]} `);  
-} );
 
   </code>
 </pre>

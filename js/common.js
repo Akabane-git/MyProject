@@ -30,6 +30,7 @@ if (header) {
         <li><a href="jsgrammar.html">JavaScript Grammar</a></li>
         <li><a href="jsfunction.html">JavaScript function</a></li>
         <li><a href="jsdatastructure.html">JavaScript Data Structure</a></li>
+        <li><a href="jsdom.html">JavaScript DOM: Document Object Model</a></li>
         <li><a href="jssample.html">JavaScript Sample</a></li>
         <li><a href="github.html">GitHub</a></li>
         <li style="list-style: none;">
@@ -45,6 +46,7 @@ if (header) {
  ├─ jsgrammar.html
  ├─ jsfunction.html
  ├─ jsdatastructure.html
+ ├─ jsdom.html
  ├─ jssample.html
  ├─ github.html
  │
@@ -56,6 +58,7 @@ if (header) {
  │   ├─ jsgrammar.css 
  │   ├─ jsfunction.css 
  │   ├─ jsdatastructure.css 
+ │   ├─ jsdom.css 
  │   ├─ jssample.css 
  │   ├─ github.css 
  │   ├─ index.css
@@ -65,6 +68,7 @@ if (header) {
      ├─ jsgrammar.js 
      ├─ jsfunction.js 
      ├─ jsdatastructure.js 
+     ├─ jsdom.js 
      ├─ jssample.js 
      ├─ github.js 
      └─ main.js
