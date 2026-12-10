@@ -75,12 +75,9 @@ if (header) {
      </code>
      </pre>
 `;
-
   document.getElementById('console-btn').addEventListener('click', () => {
     alert('F12 または Ctrl + Shift + J でコンソールが開きます');
   });
-
-
 }
 
 
