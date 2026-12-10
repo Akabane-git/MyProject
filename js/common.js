@@ -31,8 +31,11 @@ if (header) {
         <li><a href="jsfunction.html">JavaScript function</a></li>
         <li><a href="jsdatastructure.html">JavaScript Data Structure</a></li>
         <li><a href="jsdom.html">JavaScript DOM: Document Object Model</a></li>
+        <li><a href="jsfetchapi.html">JavaScript fetch API</a></li>
         <li><a href="jssample.html">JavaScript Sample</a></li>
         <li><a href="github.html">GitHub</a></li>
+        <li><a href="zipsearchroadmap.html">Zip Search Roadmap</a></li>
+        <li><a href="zipcodesearch.html">Zip Code Search</a></li>
         <li style="list-style: none;">
           <button id="console-btn" style="margin-top: 16px; padding: 6px 12px; cursor: pointer;"> Console </button>
         </li>
@@ -47,6 +50,9 @@ if (header) {
  ├─ jsfunction.html
  ├─ jsdatastructure.html
  ├─ jsdom.html
+ ├─ jsfetchapi.html
+ ├─ zipsearchroadmap.html
+ ├─ zipcodesearch.html
  ├─ jssample.html
  ├─ github.html
  │
@@ -59,6 +65,9 @@ if (header) {
  │   ├─ jsfunction.css 
  │   ├─ jsdatastructure.css 
  │   ├─ jsdom.css 
+ │   ├─ jsfetchapi.css 
+ │   ├─ zipsearchroadmap.css
+ │   ├─ zipcodesearch.css
  │   ├─ jssample.css 
  │   ├─ github.css 
  │   ├─ index.css
@@ -69,6 +78,9 @@ if (header) {
      ├─ jsfunction.js 
      ├─ jsdatastructure.js 
      ├─ jsdom.js 
+     ├─ jsfetchapi.js 
+     ├─ zipsearchroadmap.js
+     ├─ zipcodesearch.js
      ├─ jssample.js 
      ├─ github.js 
      └─ main.js
