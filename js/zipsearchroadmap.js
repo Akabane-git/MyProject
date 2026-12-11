@@ -281,23 +281,96 @@ Input Check
 入力後のフォームをきれいに clear
 
 API送受信の書き方は決まっているので記述
+fetch(\`\${zipUrl}\${zipNum}\`);でコンソールにて受取り成功
+データの送られ方は
+ドキュメント https://zipcloud.ibsnet.co.jp/doc/api を確認
+に記述があるので、tableのkey(Column)を確認
+ただし、そのままArrayで受け取れているので
+あとはそのデータをどういう形にするか受け取った後に形にしていくか元を見て考える
   `;
 }
 
 
-// Sec06:
+// Sec06: 06. Response Data Check (True or False)
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
-
+06. Response Data Check (True or False)
 `);
 {
+  const sec06 = document.querySelector('#sec06');
+  const button = sec06.querySelector('button');
+  const div = sec06.querySelector('div');
+  const p = sec06.querySelector('p');
+  const input = sec06.querySelector('input');
+  const form = sec06.querySelector('form');
+  const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
+  let zipNum = '';
+  let addressTable = '';
+
+
+    div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+Sample check
+
+Error Sample
+(object)
+{
+	"message": "必須パラメータが指定されていません。",
+	"results": null,
+	"status": 400(500: API inside error )
+}
+
+Response Sample
+(object)
+{
+	"message": null,
+	"results": [
+		{
+			"address1": "北海道",
+			"address2": "美唄市",
+			"address3": "上美唄町協和",
+			"kana1": "ﾎｯｶｲﾄﾞｳ",
+			"kana2": "ﾋﾞﾊﾞｲｼ",
+			"kana3": "ｶﾐﾋﾞﾊﾞｲﾁｮｳｷｮｳﾜ",
+			"prefcode": "1",
+			"zipcode": "0790177"
+		},
+		{
+			"address1": "北海道",
+			"address2": "美唄市",
+			"address3": "上美唄町南",
+			"kana1": "ﾎｯｶｲﾄﾞｳ",
+			"kana2": "ﾋﾞﾊﾞｲｼ",
+			"kana3": "ｶﾐﾋﾞﾊﾞｲﾁｮｳﾐﾅﾐ",
+			"prefcode": "1",
+			"zipcode": "0790177"
+		}
+	],
+	"status": 200
+}
+
+Response Sample Shorthand
+(object)
+ { 
+   "(key)message": (value)null,
+	 "(key)results": value((Array)[ {object}, {}, ...]),
+	 "(key)status": (value)200
+ }
+
+受け取ったデータはそのまま残っているのだから
+まずstatus: 200 || 300を弾く作業を行い
+正常に入ったけど見つからなかったresutls = nullの排除も行う
+あとは、resultsの.lengthを図りtableを作成しデータをいれて完成
+  `;
 }
 
 
-// Sec07:
+// Sec07: Delete Error Data
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
-
+Delete Error Data
 `);
 {
+
+  
   
 }
 
