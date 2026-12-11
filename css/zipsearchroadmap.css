@@ -1,22 +1,42 @@
 /* Sec04 */
-.pink-bg{ background: pink; }
-.red-border{ border: 2px solid red; }
-.green-color{ color: green; }
+.pink-bg {
+  background: pink;
+}
+
+.red-border {
+  border: 2px solid red;
+}
+
+.green-color {
+  color: green;
+}
 
 #sec21 {
-.big{ font-size: 24px; }
+  .big {
+    font-size: 24px;
+  }
 }
 
 input {
   margin: 2px 0 0 36px;
   padding: 6px 4px 6px 12px;
-  
+
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 4px;
 }
 
-p{
-    margin: 2px 0 0 24px;
+p {
+  margin: 2px 0 0 24px;
   padding: 6px 4px 6px 12px;
+}
+
+
+/* #sec08 の中にある span だけに適用する（pre code 内の span は巻き込まない！） */
+#sec08 > span {
+  display: inline-block;
+  margin: 2px 0 0 24px;         /* ↑→↓← */
+  padding: 6px 4px 6px 12px;
+  font: bold 16px sans-serif;   /* 太さ サイズ フォント名 */
+  color: #333;                /* カラーは別に書く */
 }

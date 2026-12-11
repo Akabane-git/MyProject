@@ -39,7 +39,7 @@ if (header) {
           <button id="console-btn" style="margin-top: 16px; padding: 6px 12px; cursor: pointer;"> Console </button>
         </li>
         <li style="list-style: none;">
-          <button id="console-btn" style="margin-top: 16px; padding: 6px 12px; cursor: pointer;"> Zip Code Search </button>
+          <button id="search-btn" style="margin-top: 16px; padding: 6px 12px; cursor: pointer;"> Zip Code Search </button>
         </li>
       </ul>
    </nav>
@@ -69,7 +69,6 @@ if (header) {
  │   ├─ jsdom.css 
  │   ├─ jsfetchapi.css 
  │   ├─ zipsearchroadmap.css
- │   ├─ zipcodesearch.css
  │   ├─ jssample.css 
  │   ├─ github.css 
  │   ├─ index.css
@@ -82,7 +81,6 @@ if (header) {
      ├─ jsdom.js 
      ├─ jsfetchapi.js 
      ├─ zipsearchroadmap.js
-     ├─ zipcodesearch.js
      ├─ jssample.js 
      ├─ github.js 
      └─ main.js
@@ -92,13 +90,20 @@ if (header) {
   document.getElementById('console-btn').addEventListener('click', () => {
     alert('F12 または Ctrl + Shift + J でコンソールが開きます');
   });
+  document.querySelector('#search-btn').addEventListener('click', () => {
+    window.open(
+      'zipcodesearch.html',
+      'zipSearchWindow',
+      'width=1000,height=600,top=100,left=100'
+    );
+  });
 }
 
 
 // <footer> </footer> に自動挿入
 const footer = document.querySelector('footer');
 if (footer) {
-  footer.innerHTML =`
+  footer.innerHTML = `
     <button type="button" class="footer">Back to Top</button>
   `;
   const backToTopBtn = footer.querySelector('.footer');

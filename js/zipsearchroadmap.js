@@ -129,7 +129,7 @@ Input Form & Button
     e.preventDefault(); // リロード禁止
     zipNum = input.value;
     if (zipNum === "") {
-      p.textContent = 'Add Zip'; input.value = ""; return; 
+      p.textContent = 'Add Zip'; input.value = ""; return;
     }
     if (/[^!-~]/.test(zipNum)) {
       p.textContent = 'Error'; input.value = ""; return;
@@ -236,7 +236,7 @@ Input Check
     e.preventDefault(); // リロード禁止
     zipNum = input.value;
     if (zipNum === '') {
-      p.textContent = 'Add Zip'; input.value = ''; return; 
+      p.textContent = 'Add Zip'; input.value = ''; return;
     }
     if (/[^!-~]/.test(zipNum)) {
       p.textContent = 'Error'; input.value = ''; return;
@@ -254,9 +254,9 @@ Input Check
     p.textContent = `Input Zip Code: ${zipNum}`;
     input.value = '';
     input.placeholder = '';
-      zipSerch();
-      console.log(addressTable);
-   });
+    zipSerch();
+    console.log(addressTable);
+  });
 
   const zipSerch = async () => {
     try {
@@ -307,7 +307,7 @@ console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
   let addressTable = '';
 
 
-    div.innerHTML = `<pre><code></code></pre>`;
+  div.innerHTML = `<pre><code></code></pre>`;
   div.querySelector('code').textContent = `
 Sample check
 
@@ -369,16 +369,224 @@ console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
 Delete Error Data
 `);
 {
+  const sec07 = document.querySelector('#sec07');
+  const button = sec07.querySelector('button');
+  const div = sec07.querySelector('div');
+  const p = sec07.querySelector('p');
+  const input = sec07.querySelector('input');
+  const form = sec07.querySelector('form');
+  const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
+  let zipNum = '';
+  let addressTable = '';
+  input.addEventListener('focus', () => {
+    p.textContent = '000-0000等でError Check';
+    // p.textContent = '半角数字で入力 (-(ハイホン) 使用可能)';
+  });
+  input.addEventListener('blur', () => {
+    p.textContent = '000-0000等でError Check';
+    // p.textContent = '入力フォームをクリック';
+  });
+  sec07.querySelector('input').focus();
+  input.placeholder = ' 例:000-0000';
+  // input.placeholder = ' 例:783-0060';
 
-  
-  
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // リロード禁止
+    zipNum = input.value;
+    if (zipNum === '') {
+      p.textContent = 'Add Zip'; input.value = ''; return;
+    }
+    if (/[^!-~]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+
+    zipNum = zipNum.replaceAll("-", "");
+
+    if (/[^0-9]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+    if (zipNum.length !== 7) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+    console.log(zipNum);
+    p.textContent = `Input Zip Code: ${zipNum}`;
+    input.value = '';
+    input.placeholder = '';
+    await zipSerch();
+    console.log(addressTable);
+    statusCheck(addressTable);
+  });
+
+  const zipSerch = async () => {
+    try {
+      const response = await fetch(`${zipUrl}${zipNum}`);
+      console.log(response);
+      addressTable = await response.json();
+      console.log(addressTable);
+    } catch (err) {
+      console.log('something went wrong getting user data');
+      console.log('Error log: ' + err);
+    }
+  };
+
+  const statusCheck = (data) => {
+    if (data.status === 400 || data.status === 500) {
+      p.textContent = `Status Error`;
+      input.value = '';
+      addressTable = '';
+      return;
+    }
+    if (data.results === null) {
+      p.textContent = `Null Error`;
+      input.value = '';
+      addressTable = '';
+      return;
+    }
+
+
+  };
+
+
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+
+  `;
 }
 
-
-// Sec08:
+// Sec08: Create Address Table
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
-
+Create Address Table
 `);
 {
- 
+  const sec08 = document.querySelector('#sec08');
+  const button = sec08.querySelector('button');
+  const div = sec08.querySelector('div');
+  const p = sec08.querySelector('p');
+  const resultTable = sec08.querySelector('.result-table');
+  const input = sec08.querySelector('input');
+  const form = sec08.querySelector('form');
+  const span = sec08.querySelector('span');
+  const tbody = sec08.querySelector('tbody');
+  const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
+  let zipNum = '';
+  let addressTable = '';
+  let finalData = '';
+
+  input.addEventListener('focus', () => {
+    p.textContent = '半角数字で入力 (-(ハイホン) 使用可能)';
+  });
+  input.addEventListener('blur', () => {
+    p.textContent = '入力フォームをクリック';
+  });
+  input.focus();
+  input.placeholder = ' 例:783-0060';
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); // リロード禁止
+    zipNum = input.value;
+    if (zipNum === '') {
+      p.textContent = 'Add Zip'; input.value = ''; return;
+    }
+    if (/[^!-~]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+
+    zipNum = zipNum.replaceAll("-", "");
+
+    if (/[^0-9]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+    if (zipNum.length !== 7) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+    console.log(zipNum);
+    p.textContent = `Input Zip Code: ${zipNum}`;
+    input.value = '';
+    input.placeholder = '';
+    await zipSerch();
+    console.log(addressTable);
+    statusCheck(addressTable);
+
+    zipNum = `${zipNum.slice(0, 3)} - ${zipNum.slice(3)}`;
+    span.textContent = `Zip Code : ${zipNum}`;
+
+    createTable(addressTable.results);
+
+  });
+
+  const zipSerch = async () => {
+    try {
+      const response = await fetch(`${zipUrl}${zipNum}`);
+      console.log(response);
+      addressTable = await response.json();
+      console.log(addressTable);
+    } catch (err) {
+      console.log('something went wrong getting user data');
+      console.log('Error log: ' + err);
+    }
+  };
+  
+  const statusCheck = (data) => {
+    if (data.status === 400 || data.status === 500) {
+      p.textContent = `Status Error`;
+      input.value = '';
+      addressTable = '';
+      return;
+    }
+    if (data.results === null) {
+      p.textContent = `Null Error`;
+      input.value = '';
+      addressTable = '';
+      return;
+    }
+  };
+
+  const createTable = (data) => {
+    finalData = '';
+    data.forEach((item) => {
+      finalData += `
+        <tr>
+          <td>${item.address1}</td>
+          <td>${item.address2}</td>
+          <td>${item.address3}</td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = finalData;
+  };
+
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+Response Sample Shorthand
+(object)
+ { 
+   "(key)message": (value)null,
+	 "(key)results": value((Array)[ {object}, {}, ...]),
+	 "(key)status": (value)200
+ }
+
+object.results.value(Array[{}, {}, ... ]) 
+{}=
+  {
+    "address1": "北海道",
+    "address2": "美唄市",
+    "address3": "上美唄町南",
+    "kana1": "ﾎｯｶｲﾄﾞｳ",
+    "kana2": "ﾋﾞﾊﾞｲｼ",
+    "kana3": "ｶﾐﾋﾞﾊﾞｲﾁｮｳﾐﾅﾐ",
+    "prefcode": "1",
+    "zipcode": "0790177"
+  },
+郵便番号: 783 - 0060  (zipNums.splice(2, 0, '-');)
+address1  address2    adress3
+[ 県 ]    [市区町村]  [ 町域 ]
+北海道      美唄市    上美唄町南
+   |          |           |
+
+高さも確定し、表現の仕方も決まったので取り出して完成
+エラー等はここに来るまでにすべて処理済
+  `;
 }
+
+
+
