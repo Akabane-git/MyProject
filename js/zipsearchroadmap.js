@@ -221,7 +221,8 @@ Input Check
   const input = sec05.querySelector('input');
   const form = sec05.querySelector('form');
   const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
-  let zipNum = "";
+  let zipNum = '';
+  let addressTable = '';
   input.addEventListener('focus', () => {
     p.textContent = '半角数字で入力 (-(ハイホン) 使用可能)';
   });
@@ -253,7 +254,21 @@ Input Check
     p.textContent = `Input Zip Code: ${zipNum}`;
     input.value = '';
     input.placeholder = '';
-  });
+      zipSerch();
+      console.log(addressTable);
+   });
+
+  const zipSerch = async () => {
+    try {
+      const response = await fetch(`${zipUrl}${zipNum}`);
+      console.log(response);
+      addressTable = await response.json();
+      console.log(addressTable);
+    } catch (err) {
+      console.log('something went wrong getting user data');
+      console.log('Error log: ' + err);
+    }
+  };
 
   div.innerHTML = `<pre><code></code></pre>`;
   div.querySelector('code').textContent = `
@@ -264,121 +279,33 @@ Input Check
 数字のみ clear
 入力が7桁か clear
 入力後のフォームをきれいに clear
+
+API送受信の書き方は決まっているので記述
   `;
 }
 
 
-// Sec06: try ... catchを使ってみよう
+// Sec06:
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
-Try & Catch
+
 `);
 {
-  const sec06 = document.querySelector('#sec06');
-  const button = sec06.querySelector('button');
-  const div = sec06.querySelector('div');
-  const p = sec06.querySelector('p');
-  div.innerHTML = `<pre><code></code></pre>`;
-  div.querySelector('code').textContent = `
-https://dotinstall.github.io/setup/fetchapi/invalid-users.json
-[
-  {
-    userName: "Taro",   // ""の書き忘れ
-    "score": 70
-  },
-  {
-    "userName": "Jiro",
-    "score": 90
-  },
-  {
-    "userName": "Saburo",
-    "score": 80
-  }
-]
-
-  const showHeader = () => { console.log('Sec06: Header'); };
-  const showUsers = async () => {
-    try {
-      const response = await fetch(\`https://dotinstall.github.io/setup/fetchapi/invalid-users.json\`);
-      console.log(response);
-      const users = await response.json();
-      console.log(users);
-    } catch (err) {
-      console.log('something went wrong getting user data');
-      console.log('Error log: ' + err);
-    }
-  };
-  const showFooter = () => { console.log('Sec06: Footers'); };
-  showHeader();
-  showUsers();
-  showFooter();
-
-  `;
-
-  const showHeader = () => { console.log('Sec06: Header'); };
-
-  const showUsers = async () => {
-    try {
-      const response = await fetch(`https://dotinstall.github.io/setup/fetchapi/invalid-users.json`);
-      console.log(response);
-      const users = await response.json();
-      console.log(users);
-    } catch (err) {
-      console.log('something went wrong getting user data');
-      console.log('Error log: ' + err);
-    }
-  };
-  const showFooter = () => { console.log('Sec06: Footers'); };
-  showHeader();
-  showUsers();
-  showFooter();
-
 }
 
 
-// Sec07: 関数式で書き換えてみよう
+// Sec07:
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
-Function Expression
+
 `);
 {
-  const sec07 = document.querySelector('#sec07');
-  const button = sec07.querySelector('button');
-  const div = sec07.querySelector('div');
-  const p = sec07.querySelector('p');
-  div.innerHTML = `<pre><code></code></pre>`;
-  div.querySelector('code').textContent = `
-テスト07
-  `;
-
-  const showHeader = () => { console.log('Sec07: Header'); };
-  const showUsers = async () => {
-    try {
-      const response = await fetch(`https://dotinstall.github.io/setup/fetchapi/users.json`);
-      console.log(response);
-      const users = await response.json();
-      console.log(users);
-    } catch (err) {
-      console.log('something went wrong getting user data');
-      console.log('Error log: ' + err);
-    }
-  };
-  const showFooter = () => { console.log('Sec07: Footers'); };
-  showHeader();
-  showUsers();
-  showFooter();
+  
 }
 
 
-// Sec08: .then()、.catch()を使ってみよう
+// Sec08:
 console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
-Then & Catch
+
 `);
 {
-  const sec08 = document.querySelector('#sec08');
-  const button = sec08.querySelector('button');
-  const div = sec08.querySelector('div');
-  const p = sec08.querySelector('p');
-  div.innerHTML = `<pre><code></code></pre>`;
-  div.querySelector('code').textContent = `
-テスト08
-  `;
+ 
 }
