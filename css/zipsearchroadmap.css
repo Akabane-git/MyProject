@@ -27,16 +27,37 @@ input {
 }
 
 p {
-  margin: 2px 0 0 24px;
+  margin: 2px 0 0 6px;
   padding: 6px 4px 6px 12px;
 }
 
 
 /* #sec08 の中にある span だけに適用する（pre code 内の span は巻き込まない！） */
-#sec08 > span {
+#sec08>span {
   display: inline-block;
-  margin: 2px 0 0 24px;         /* ↑→↓← */
+  margin: 2px 0 0 24px;  /* ↑→↓← */
   padding: 6px 4px 6px 12px;
-  font: bold 16px sans-serif;   /* 太さ サイズ フォント名 */
-  color: #333;                /* カラーは別に書く */
+  font: bold 16px sans-serif;
+  /* 太さ サイズ フォント名 */
+  color: #333;
+  /* カラーは別に書く */
+}
+
+table {
+  margin: 0px 0 0 24px;
+  border-collapse: collapse; /* ★隣り合う枠線を1本の綺麗な線にまとめる */
+  border: 1px solid #ccc;    /* bold ではなく solid（実線）にする */
+}
+
+/* 見出しセル（県・市・町域）とデータセルの共通ルール */
+th, td {
+  padding: 6px 12px;         /* セルの中の余白（上下 6px、左右 12px） */
+  border: 1px solid #ccc;    /* 薄い枠線 */
+  text-align: left;          /* 左揃え */
+}
+
+/* 見出し（thead の th）だけに色をつける */
+thead th {
+  background-color: #f0f4f8; /* 薄いグレーブルーの背景色 */
+  font-weight: bold;
 }
