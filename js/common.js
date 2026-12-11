@@ -35,9 +35,11 @@ if (header) {
         <li><a href="jssample.html">JavaScript Sample</a></li>
         <li><a href="github.html">GitHub</a></li>
         <li><a href="zipsearchroadmap.html">Zip Search Roadmap</a></li>
-        <li><a href="zipcodesearch.html">Zip Code Search</a></li>
         <li style="list-style: none;">
           <button id="console-btn" style="margin-top: 16px; padding: 6px 12px; cursor: pointer;"> Console </button>
+        </li>
+        <li style="list-style: none;">
+          <button id="console-btn" style="margin-top: 16px; padding: 6px 12px; cursor: pointer;"> Zip Code Search </button>
         </li>
       </ul>
    </nav>

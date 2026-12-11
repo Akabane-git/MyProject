@@ -1,0 +1,384 @@
+// js\zipsearchroadmap.js
+
+const TITLE = "Zip Search Roadmap";
+let step = 0;
+console.log(`=== ${TITLE} 読み込み開始 ===`);
+
+// Sec01: 郵便番号検索ページを作ってみよう
+console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
+Zip Search Roadmap Overview
+`);
+{
+  const sec01 = document.querySelector('#sec01');
+  const button = sec01.querySelector('button');
+  const div = sec01.querySelector('div');
+  const p = sec01.querySelector('p');
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+制作課題で提示された条件：
+以下のapiを使って郵便番号に対応した住所を表示するページを作成すること。
+
+https://zipcloud.ibsnet.co.jp/doc/api
+  `;
+}
+
+
+
+// Sec02: 考えなくてはいけないこと（設計・要件の整理）
+console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
+Design Considerations
+`);
+{
+  const sec02 = document.querySelector('#sec02');
+  const button = sec02.querySelector('button');
+  const div = sec02.querySelector('div');
+  const p = sec02.querySelector('p');
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+【完成に向けて考えなくてはいけないこと】
+1. 通信・データ取得（API連携）
+　・fetch() を使った非同期通信の実装方法
+　・APIからのレスポンス（JSON）の受け取り方
+
+2. 入力（UI・バリデーション）
+　・入力欄の形式（7桁一気か、3桁-4桁で分けるか）
+　・半角数字と「-（ハイフン）」以外が入力されたときの処理
+　・未入力や桁数不足のときのエラー処理
+　・ページをひらいたときデフォルト値で入力formへ(focus();)
+
+3. 出力・レイアウト（画面表示）
+　・ページ全体のレイアウト構成
+　・取得した住所（都道府県・市区町村・町域）の表示形式
+　・該当する住所が複数あった場合、または0件だった場合の表示
+　・どこに出力するか？
+  `;
+}
+
+
+// Sec03: APIの仕組みの解明と、手持ちの技術・環境の確認
+console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
+API Mechanics & Current Toolkit
+`);
+{
+  const sec03 = document.querySelector('#sec03');
+  const button = sec03.querySelector('button');
+  const div = sec03.querySelector('div');
+  const p = sec03.querySelector('p');
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+【APIの仕組みの解明と手持ちの技術・環境の確認】
+
+1. APIリクエストの構造とデータ取得の仕組み
+　・ドキュメント https://zipcloud.ibsnet.co.jp/doc/api を確認
+　・ページ確認: リクエストURL
+　　https://zipcloud.ibsnet.co.jp/api/search
+　・例）郵便番号「7830060」で検索する場合
+　　https://zipcloud.ibsnet.co.jp/api/search?zipcode=7830060
+　・https://zipcloud.ibsnet.co.jp/api/search?zipcode=
+　　これを定数ZIPURLで宣言し
+　　ユーザーから受け取った7桁の数字（zipNum）を後ろに結合すれば目的のデータを取得できる
+
+2. 手持ちの技術と今後の展開
+　・fetch() と async / await を使った非同期通信の基本構文はすでに手元にある。
+　・データの受け取り方と基本的な出力の仕組みは確立できているため、
+　　あとはこの取得データをどう加工し、画面（HTML）へ反映させていくかが焦点となる。
+
+3. 開発環境の独立性
+　・本ページ専用のCSS・JSファイル（zipsearchroadmap.css / .js）を用意済みのため、
+　　他のページや既存コードとスタイル・処理が競合する心配はない。
+  `;
+
+  // 手持ちの fetch 基本構文（ベースとなる型）
+  const address = async () => {
+    try {
+      const response = await fetch(`https://xxx.xxx/xxx//xxx.json`);
+      console.log(response);
+      const users = await response.json();
+      console.log(users);
+    } catch (err) {
+      console.log('something went wrong getting user data');
+      console.log('Error log: ' + err);
+    }
+  };
+}
+
+
+// Sec04: Input Form & Button 入力フォームと送信ボタン
+console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
+Input Form & Button
+`);
+{
+  const sec04 = document.querySelector('#sec04');
+  const button = sec04.querySelector('button');
+  const div = sec04.querySelector('div');
+  const p = sec04.querySelector('p');
+  const input = sec04.querySelector('input');
+  const form = sec04.querySelector('form');
+  const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
+  let zipNum = "";
+  input.addEventListener('focus', () => {
+    p.textContent = '半角数字で入力 (-(ハイホン) 使用可能)';
+  });
+  input.addEventListener('blur', () => {
+    p.textContent = '入力フォームをクリック';
+  });
+  sec04.querySelector('input').focus();
+  input.placeholder = ' 例:783-0060';
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // リロード禁止
+    zipNum = input.value;
+    if (zipNum === "") {
+      p.textContent = 'Add Zip'; input.value = ""; return; 
+    }
+    if (/[^!-~]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ""; return;
+    }
+
+    zipNum = zipNum.replaceAll("-", "");
+
+    if (/[^0-9]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ""; return;
+    }
+    if (zipNum.length !== 7) {
+      p.textContent = 'Error'; input.value = ""; return;
+    }
+    console.log(zipNum);
+    p.textContent = `Input Zip Code: ${zipNum}`;
+    input.value = "";
+    input.placeholder = '';
+  });
+
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+  const sec04 = document.querySelector('#sec04');
+  const button = sec04.querySelector('button');
+  const div = sec04.querySelector('div');
+  const p = sec04.querySelector('p');
+  const input = sec04.querySelector('input');
+  const form = sec04.querySelector('form');
+  const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
+  let zipNum = "";
+  雑なものなら上の設定で終わりで、あとはforEachのtableで組む
+  その形は、JS_Sampleで学習済み
+  あとは入力条件を考える
+  一片には無理なのでひとつづつ
+  入力後の処理も考える
+  弾く順番と、replaceの場所をまちがえない
+
+  input.addEventListener('focus', () => {
+    p.textContent = '半角数字で入力 (-(ハイホン) 使用可能)';
+  });
+  input.addEventListener('blur', () => {
+    p.textContent = '入力フォームをクリック';
+  });
+  sec04.querySelector('input').focus();
+  input.placeholder = ' 例:783-0060';
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // リロード禁止
+    zipNum = input.value;
+    if (zipNum === "") {
+      p.textContent = 'Add Zip'; input.value = ''; return; 
+    }
+    if (/[^!-~]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+
+    zipNum = zipNum.replaceAll('-', '');
+
+    if (/[^0-9]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+    if (zipNum.length !== 7) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+    console.log(zipNum);
+    p.textContent = \`Input Zip Code: \${zipNum}\`;
+    input.value = "";
+    input.placeholder = '';
+  });
+
+/[^!-~]/    パーツを4つに分解
+/      /    この中が正規表現のルールという囲み記号
+ [    ]     このカッコの中にある文字のどれか1文字というグループ指定
+   !-~      文字コード表 !(33番) -(から) ~（126番）まで半角網羅の基本表現
+  ^         反転!(NOT)でもいけるけど、二重にくるむのでややこしくなる
+  `;
+}
+
+
+
+// Sec05: Input Check
+console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
+Input Check
+`);
+{
+  const sec05 = document.querySelector('#sec05');
+  const button = sec05.querySelector('button');
+  const div = sec05.querySelector('div');
+  const p = sec05.querySelector('p');
+  const input = sec05.querySelector('input');
+  const form = sec05.querySelector('form');
+  const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
+  let zipNum = "";
+  input.addEventListener('focus', () => {
+    p.textContent = '半角数字で入力 (-(ハイホン) 使用可能)';
+  });
+  input.addEventListener('blur', () => {
+    p.textContent = '入力フォームをクリック';
+  });
+  sec05.querySelector('input').focus();
+  input.placeholder = ' 例:783-0060';
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // リロード禁止
+    zipNum = input.value;
+    if (zipNum === '') {
+      p.textContent = 'Add Zip'; input.value = ''; return; 
+    }
+    if (/[^!-~]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+
+    zipNum = zipNum.replaceAll("-", "");
+
+    if (/[^0-9]/.test(zipNum)) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+    if (zipNum.length !== 7) {
+      p.textContent = 'Error'; input.value = ''; return;
+    }
+    console.log(zipNum);
+    p.textContent = `Input Zip Code: ${zipNum}`;
+    input.value = '';
+    input.placeholder = '';
+  });
+
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+何もせずエンターorボタンクリック　Clear
+全角入力 Clear
+ここで -(ハイホン外し)
+ここにきてるのは、半角英数記号(-以外)
+数字のみ clear
+入力が7桁か clear
+入力後のフォームをきれいに clear
+  `;
+}
+
+
+// Sec06: try ... catchを使ってみよう
+console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
+Try & Catch
+`);
+{
+  const sec06 = document.querySelector('#sec06');
+  const button = sec06.querySelector('button');
+  const div = sec06.querySelector('div');
+  const p = sec06.querySelector('p');
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+https://dotinstall.github.io/setup/fetchapi/invalid-users.json
+[
+  {
+    userName: "Taro",   // ""の書き忘れ
+    "score": 70
+  },
+  {
+    "userName": "Jiro",
+    "score": 90
+  },
+  {
+    "userName": "Saburo",
+    "score": 80
+  }
+]
+
+  const showHeader = () => { console.log('Sec06: Header'); };
+  const showUsers = async () => {
+    try {
+      const response = await fetch(\`https://dotinstall.github.io/setup/fetchapi/invalid-users.json\`);
+      console.log(response);
+      const users = await response.json();
+      console.log(users);
+    } catch (err) {
+      console.log('something went wrong getting user data');
+      console.log('Error log: ' + err);
+    }
+  };
+  const showFooter = () => { console.log('Sec06: Footers'); };
+  showHeader();
+  showUsers();
+  showFooter();
+
+  `;
+
+  const showHeader = () => { console.log('Sec06: Header'); };
+
+  const showUsers = async () => {
+    try {
+      const response = await fetch(`https://dotinstall.github.io/setup/fetchapi/invalid-users.json`);
+      console.log(response);
+      const users = await response.json();
+      console.log(users);
+    } catch (err) {
+      console.log('something went wrong getting user data');
+      console.log('Error log: ' + err);
+    }
+  };
+  const showFooter = () => { console.log('Sec06: Footers'); };
+  showHeader();
+  showUsers();
+  showFooter();
+
+}
+
+
+// Sec07: 関数式で書き換えてみよう
+console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
+Function Expression
+`);
+{
+  const sec07 = document.querySelector('#sec07');
+  const button = sec07.querySelector('button');
+  const div = sec07.querySelector('div');
+  const p = sec07.querySelector('p');
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+テスト07
+  `;
+
+  const showHeader = () => { console.log('Sec07: Header'); };
+  const showUsers = async () => {
+    try {
+      const response = await fetch(`https://dotinstall.github.io/setup/fetchapi/users.json`);
+      console.log(response);
+      const users = await response.json();
+      console.log(users);
+    } catch (err) {
+      console.log('something went wrong getting user data');
+      console.log('Error log: ' + err);
+    }
+  };
+  const showFooter = () => { console.log('Sec07: Footers'); };
+  showHeader();
+  showUsers();
+  showFooter();
+}
+
+
+// Sec08: .then()、.catch()を使ってみよう
+console.log(`[${TITLE} Sec${String(++step).padStart(2, '0')}]
+Then & Catch
+`);
+{
+  const sec08 = document.querySelector('#sec08');
+  const button = sec08.querySelector('button');
+  const div = sec08.querySelector('div');
+  const p = sec08.querySelector('p');
+  div.innerHTML = `<pre><code></code></pre>`;
+  div.querySelector('code').textContent = `
+テスト08
+  `;
+}
