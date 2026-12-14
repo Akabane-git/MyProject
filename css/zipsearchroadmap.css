@@ -32,10 +32,19 @@ p {
 }
 
 
-/* #sec08 の中にある span だけに適用する（pre code 内の span は巻き込まない！） */
+/* #sec0x の中にある span だけに適用する（pre code 内の span は巻き込まない！） */
 #sec08>span {
   display: inline-block;
   margin: 2px 0 0 24px;  /* ↑→↓← */
+  padding: 6px 4px 6px 12px;
+  font: bold 16px sans-serif;
+  /* 太さ サイズ フォント名 */
+  color: #333;
+  /* カラーは別に書く */
+}
+#sec09>span {
+  display: inline-block;
+  margin: 2px 0 0 22px;  /* ↑→↓← */
   padding: 6px 4px 6px 12px;
   font: bold 16px sans-serif;
   /* 太さ サイズ フォント名 */
