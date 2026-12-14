@@ -82,7 +82,7 @@ small {
 button {
   all: unset;             /* 全部リセット */
   display: inline-block;  /* ブロックだけど横に並べるよ */
-  margin: 16px  0   0  24px; /* 枠位置の設定: 上右下左の右回り設定 */
+  margin: 8px  0   0  24px; /* 枠位置の設定: 上右下左の右回り設定 */
   padding: 4px 8px 6px 8px; /* 枠内の余白設定: 同上 */
   border: 1px solid blue;
   font-weight: bold;

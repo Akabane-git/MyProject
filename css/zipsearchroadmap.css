@@ -1,29 +1,31 @@
-/* Sec04 */
-.pink-bg {
-  background: pink;
+form {
+  margin: 0px 0 0 32px;
+  /* ↑→↓← */
+  padding: 0px 4px 6px 8px;
 }
 
-.red-border {
-  border: 2px solid red;
-}
-
-.green-color {
-  color: green;
-}
-
-#sec21 {
-  .big {
-    font-size: 24px;
-  }
+label {
+  display: inline-block;
+  margin: 2px 0 0 36px;
+  /* ↑→↓← */
+  padding: 6px 4px 6px 36px;
 }
 
 input {
-  margin: 2px 0 0 36px;
+  margin: 2px 0 0 0px;
+  /* ↑→↓← */
   padding: 6px 4px 6px 12px;
-
   font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 10px;
+}
+
+input:focus {
+  border: 2px solid skyblue;
+  outline: none;
+}
+
+input:not(:focus) {
+  border: 2px solid red;
 }
 
 p {
@@ -31,42 +33,49 @@ p {
   padding: 6px 4px 6px 12px;
 }
 
-
-/* #sec0x の中にある span だけに適用する（pre code 内の span は巻き込まない！） */
+/* #sec0x内だけに適用（pre code内の spanを巻き込まない） */
 #sec08>span {
   display: inline-block;
-  margin: 2px 0 0 24px;  /* ↑→↓← */
+  margin: 2px 0 0 24px;
+  /* ↑→↓← */
   padding: 6px 4px 6px 12px;
   font: bold 16px sans-serif;
   /* 太さ サイズ フォント名 */
   color: #333;
   /* カラーは別に書く */
 }
+
 #sec09>span {
   display: inline-block;
   margin: 2px 0 0 22px;  /* ↑→↓← */
   padding: 6px 4px 6px 12px;
-  font: bold 16px sans-serif;
-  /* 太さ サイズ フォント名 */
+  font: bold 16px sans-serif; /* 太さ サイズ フォント名 */
   color: #333;
   /* カラーは別に書く */
 }
 
 table {
-  margin: 0px 0 0 24px;
-  border-collapse: collapse; /* ★隣り合う枠線を1本の綺麗な線にまとめる */
-  border: 1px solid #ccc;    /* bold ではなく solid（実線）にする */
+  margin: 0px 0 16px 24px;
+  border-collapse: collapse;
+  /* 重複する線を1本に */
+  border: 1px solid #ccc;
 }
 
-/* 見出しセル（県・市・町域）とデータセルの共通ルール */
-th, td {
-  padding: 6px 12px;         /* セルの中の余白（上下 6px、左右 12px） */
-  border: 1px solid #ccc;    /* 薄い枠線 */
-  text-align: left;          /* 左揃え */
+th,
+td {
+  padding: 6px 12px 6px 12px;
+  /* ↑→↓← */
+  border: 1px solid #ccc;
+  /* 薄い枠線 */
+  text-align: left; /* 左揃え */
 }
 
-/* 見出し（thead の th）だけに色をつける */
 thead th {
-  background-color: #f0f4f8; /* 薄いグレーブルーの背景色 */
+  background-color: #f0f4f8;
   font-weight: bold;
+}
+
+div {
+  margin: 2px 0 0 20px;  /* ↑→↓← */
+  padding: 6px 4px 6px 12px;
 }
