@@ -104,10 +104,26 @@ if (header) {
 const footer = document.querySelector('footer');
 if (footer) {
   footer.innerHTML = `
-    <button type="button" class="footer">Back to Top</button>
+    <button type="button" class="top-btn-pos">↑</button>
+    <button type="button" class="middle-btn-pos">〇</button>
+    <button type="button" class="bottom-btn-pos">↓</button>
   `;
-  const backToTopBtn = footer.querySelector('.footer');
-  backToTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  const topBtn = footer.querySelector('.top-btn-pos');
+  if (topBtn) {
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  const middleBtn = footer.querySelector('.middle-btn-pos');
+  if (middleBtn) {
+    middleBtn.addEventListener('click', () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: 'smooth' });
+    });
+  }
+  const bottomBtn = footer.querySelector('.bottom-btn-pos');
+  if (bottomBtn) {
+    bottomBtn.addEventListener('click', () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    });
+  }
 }

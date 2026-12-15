@@ -3,59 +3,107 @@
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.0/font/bootstrap-icons.css");
 
 /* style.cssの設計前の基本 */
-*, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
-body { padding-bottom: 30vh;}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  padding-bottom: 30vh;
+}
+
 /* vh: Viewport Height 見える部分の表示に30%分の余白を一番下に作る */
 
 h1 {
-  margin:  6px 0 0 4px;  /* 枠位置の設定: ↑→↓←の設定 */
-  padding: 6px 0 0 4px; /* 枠内の余白設定: 同上: 上から右回り */
-} 
-h2 {
-    margin:  6px 0 0 8px;  /* 枠位置の設定: ↑→↓←の設定 */
-    padding: 6px 0 0 8px; /* 枠内の余白設定: 同上: 上から右回り */
-}
-h3 {
-    margin:  0 0 0 16px;  /* 枠位置の設定: ↑→↓←の設定 */
-    padding: 0 0 0 8px; /* 枠内の余白設定: 同上: 上から右回り */
-}
-h3 + p {
-  margin:  0 14px 16px 16px;  /* 枠位置の設定: ↑→↓←の設定 */
-  padding: 0 14px 8px 8px;     /* 枠内の余白設定: ↑→↓←の設定 */
-}
-h4::before {
-  content: "◆ ";
-   font-size: 0.7em;       /* h4の文字サイズに対して70%の大きさに縮小 */
-  vertical-align: middle; /* 文字の上下位置が真ん中で綺麗に揃うように微調整 */
-color: blue;
-}
-h4 {
-  margin:  6px 14px 2px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
-  padding: 0 0 2px 0; /* 枠内の余白設定: 同上: 上から右回り */
-  font-size: 1.1rem; /* ブラウザ標準(1rem)より少し大きくする */
-}
-h4 + p {
-  margin:  6px 14px 8px 24px;  /*   枠位置の設定: ↑→↓←の設定 */
-  padding: 0px 14px 0 22px;    /* 枠内の余白設定: ↑→↓←の設定 */
-  font-size: 0.90rem; /* ブラウザ標準(1rem)より少し大きくする */
-}
-h5 {
-  margin: 6px 14px 0 32px;  /* 枠位置の設定: 上右下左の右回り設定 */
-  padding: 4px 14px 0 6px;     /* 枠内の余白設定: 同上 */
-  font-size: 14px;
-}
-h5 + p {
-  margin:  0 14px 8px 38px;  /* 枠位置の設定: ↑→↓←の設定 */
-  padding: 0 14px 0 0;     /* 枠内の余白設定: ↑→↓←の設定 */
+  margin: 6px 0 0 4px;
+  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 6px 0 0 4px;
+  /* 枠内の余白設定: 同上: 上から右回り */
 }
 
-pre { margin: 0; padding: 0; }
+h2 {
+  margin: 6px 0 0 8px;
+  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 6px 0 0 8px;
+  /* 枠内の余白設定: 同上: 上から右回り */
+}
+
+h3 {
+  margin: 0 0 0 16px;
+  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0 0 0 8px;
+  /* 枠内の余白設定: 同上: 上から右回り */
+}
+
+h3+p {
+  margin: 0 14px 16px 16px;
+  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0 14px 8px 8px;
+  /* 枠内の余白設定: ↑→↓←の設定 */
+}
+
+h4::before {
+  content: "◆ ";
+  font-size: 0.7em;
+  /* h4の文字サイズに対して70%の大きさに縮小 */
+  vertical-align: middle;
+  /* 文字の上下位置が真ん中で綺麗に揃うように微調整 */
+  color: blue;
+}
+
+h4 {
+  margin: 6px 14px 2px 24px;
+  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0 0 2px 0;
+  /* 枠内の余白設定: 同上: 上から右回り */
+  font-size: 1.1rem;
+  /* ブラウザ標準(1rem)より少し大きくする */
+}
+
+h4+p {
+  margin: 6px 14px 8px 24px;
+  /*   枠位置の設定: ↑→↓←の設定 */
+  padding: 0px 14px 0 22px;
+  /* 枠内の余白設定: ↑→↓←の設定 */
+  font-size: 0.90rem;
+  /* ブラウザ標準(1rem)より少し大きくする */
+}
+
+h5 {
+  margin: 6px 14px 0 32px;
+  /* 枠位置の設定: 上右下左の右回り設定 */
+  padding: 4px 14px 0 6px;
+  /* 枠内の余白設定: 同上 */
+  font-size: 14px;
+}
+
+h5+p {
+  margin: 0 14px 8px 38px;
+  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0 14px 0 0;
+  /* 枠内の余白設定: ↑→↓←の設定 */
+}
+
+pre {
+  margin: 0;
+  padding: 0;
+}
+
 code.hljs {
   display: block;
-  margin: 0px 14px 0 24px;  /* 枠位置の設定: ↑→↓←の設定 */
-  padding: 12px 14px;        /* 上下にも12pxの余白を追加（左右は14px） */
-  line-height: 1.5;          /* 行間を広げる（1.5〜1.8の間でお好みに調整） */
+  margin: 0px 14px 0 24px;
+  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 12px 14px;
+  /* 上下にも12pxの余白を追加（左右は14px） */
+  line-height: 1.5;
+  /* 行間を広げる（1.5〜1.8の間でお好みに調整） */
   background: rgba(245, 245, 245, 0.568);
   border-radius: 8px;
   tab-size: 2;
@@ -64,14 +112,19 @@ code.hljs {
 }
 
 p {
-  margin:  6px 14px 4px 24px;  /* 枠位置の設定: ↑→↓←の設定 */
-  padding: 0px 14px 0 0;     /* 枠内の余白設定: ↑→↓←の設定 */
-  font-size: 0.90rem; /* ブラウザ標準(1rem)より少し大きくする */
+  margin: 6px 14px 4px 24px;
+  /* 枠位置の設定: ↑→↓←の設定 */
+  padding: 0px 14px 0 0;
+  /* 枠内の余白設定: ↑→↓←の設定 */
+  font-size: 0.90rem;
+  /* ブラウザ標準(1rem)より少し大きくする */
 }
-P+h3{
+
+P+h3 {
   margin-top: 16px;
   padding-top: 8px;
 }
+
 small {
   color: gray;
   font-weight: normal;
@@ -80,21 +133,27 @@ small {
 
 /*  */
 button {
-  all: unset;             /* 全部リセット */
-  display: inline-block;  /* ブロックだけど横に並べるよ */
-  margin: 8px  0   0  24px; /* 枠位置の設定: 上右下左の右回り設定 */
-  padding: 4px 8px 6px 8px; /* 枠内の余白設定: 同上 */
+  all: unset;
+  /* 全部リセット */
+  display: inline-block;
+  /* ブロックだけど横に並べるよ */
+  margin: 8px 0 0 24px;
+  /* 枠位置の設定: 上右下左の右回り設定 */
+  padding: 4px 8px 6px 8px;
+  /* 枠内の余白設定: 同上 */
   border: 1px solid blue;
   font-weight: bold;
   border-radius: 4px;
   cursor: pointer;
   transition: background 300ms, color 300ms;
 }
+
 button:hover {
   background: rgba(0, 0, 0, 0.466);
   border: 1px solid whitesmoke;
   color: white;
 }
+
 button:active {
   transform: translateY(1px);
 }
@@ -104,24 +163,52 @@ header nav ul {
   display: solid;
   gap: 16px;
 }
-nav{
-  h2{
-  margin: 0 0 0 8px; /* 枠位置の設定: 上右下左の右回り設定 */
-  padding: 0 0 0 8px; /* 枠内の余白設定: 同上 */    
+
+nav {
+  h2 {
+    margin: 0 0 0 8px;
+    /* 枠位置の設定: 上右下左の右回り設定 */
+    padding: 0 0 0 8px;
+    /* 枠内の余白設定: 同上 */
   }
-  ul{
-      margin: 0 0 0 20px; /* 枠位置の設定: 上右下左の右回り設定 */
-  padding: 0 0 0 20px; /* 枠内の余白設定: 同上 */    
+
+  ul {
+    margin: 0 0 0 20px;
+    /* 枠位置の設定: 上右下左の右回り設定 */
+    padding: 0 0 0 20px;
+    /* 枠内の余白設定: 同上 */
   }
 }
 
-.footer {
-  padding: 16px;
+.top-btn-pos {
+  padding: 4px 8px 4px 8px;  /* ↑→↓← */ 
   border-radius: 50%;
-  position: fixed; /* 修理ではなく「固定」の意味 */   
-  right: 32px;  /* browser右端から32pxの位置に配置 */
-  bottom: 32px; /* browser下端から32pxの位置に配置 */
+  position: fixed;
+  right: 8px;
+  bottom: 80px;
 }
+
+.middle-btn-pos {
+  padding: 4px 8px 4px 8px;  /* ↑→↓← */ 
+  border-radius: 50%;
+  position: fixed;
+  right: 8px;
+  bottom: 44px;
+}
+
+.bottom-btn-pos {
+  padding: 4px 8px 4px 8px;  /* ↑→↓← */ 
+  border-radius: 50%;
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+}
+
+
+
+
+
+
 
 .message {
   width: 300px;
@@ -129,28 +216,56 @@ nav{
   color: white;
   padding: 8px 16px;
   border-radius: 4px;
-  position: fixed; /* 修理ではなく「固定」の意味 */   
-  right: 32px;  /* browser右端から32pxの位置に配置 */
-  bottom: 32px; /* browser下端から32pxの位置に配置 */
+  position: fixed;
+  /* 修理ではなく「固定」の意味 */
+  right: 32px;
+  /* browser右端から32pxの位置に配置 */
+  bottom: 32px;
+  /* browser下端から32pxの位置に配置 */
   animation: fade-in 2s forwards;
   /* あるkeyframesを2秒かけて再生、forward(前に進む)のまま */
   /* animation-fill-mode: forwards; (fill=空白の時間を埋める / forwards=進んだ先の状態で) */
 }
+
 @keyframes popup {
-  0%  { transform: translateY(100px); }
-  20% { transform: none; }
-  80% { transform: none; }
-  100%{ transform: translateY(100px); }
+  0% {
+    transform: translateY(100px);
+  }
+
+  20% {
+    transform: none;
+  }
+
+  80% {
+    transform: none;
+  }
+
+  100% {
+    transform: translateY(100px);
+  }
 }
+
 @keyframes fade-in {
-  0% { transform: translateY(10px); opacity: 0; }
-  20% { transform: none; opacity: 1; }
-  80% { transform: none; opacity: 1; }
-  100% { 
+  0% {
     transform: translateY(10px);
-     opacity: 0;
+    opacity: 0;
+  }
+
+  20% {
+    transform: none;
+    opacity: 1;
+  }
+
+  80% {
+    transform: none;
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
     pointer-events: none;
-    }
+  }
 }
 
 /* =========================================
@@ -237,13 +352,14 @@ nav{
     /* 100%時点：さらに下に100px移動（計200px下） */
   }
 }
+
 /* .box にマウスが乗ったときの変形テスト用 */
 /* .box2:hover { */
-  /* transform: translateX(100px); */
-  /* border-radius: 50%; */
-  /* transform: translateX(100px) rotate(45deg); */
-  /* transform: rotate(45deg) translateX(100px); */
-  /* transform: translate(40px, -40px); */
-  /* transform: rotate(45deg); */
-  /* transform: scale(.5); */
+/* transform: translateX(100px); */
+/* border-radius: 50%; */
+/* transform: translateX(100px) rotate(45deg); */
+/* transform: rotate(45deg) translateX(100px); */
+/* transform: translate(40px, -40px); */
+/* transform: rotate(45deg); */
+/* transform: scale(.5); */
 /* } */
