@@ -11,11 +11,12 @@
   const table = sec10.querySelector('table');
   const tbody = sec10.querySelector('tbody');
   const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
+
   let zipNum = '';
   let addressTable = '';
   let finalData = '';
   let isSearching = false;
-
+  
   const text01 = '半角数字で入力 (-(ハイホン) 使用可能)';
   const text02 = '赤い枠線の中をクリックもしくはタップしてください';
   const text03 = '例:7830060, 783-0060';
@@ -27,6 +28,9 @@
   const text09 = '郵便番号: ';
   const text10 = '参照先で不具合が発生しました';
   const text11 = '存在しない郵便番号です';
+  const text12 = '別ウィンドウでこの周辺のグーグルマップを開く'
+
+
   const setText = (tag, text) => { tag.textContent = text; };
 
   input.addEventListener('focus', () => setText(p, text01));
@@ -39,10 +43,10 @@
     if (isSearching) { return; }
 
     zipNum = input.value;
-
+    
     if (zipNum === '') {
       setText(p, text04); input.value = ''; return;
-    }
+    }    
     if (/[^!-~]/.test(zipNum)) {
       setText(p, text05); input.value = ''; return;
     }
@@ -122,11 +126,11 @@
     table.innerHTML = `${theadHtml}<tbody>${rowsHtml}</tbody>`;
 
     createImageMap(zipNum);
-
+  
   };
 
   const mapUrl = 'https://www.google.com/maps/search/?api=1&query=';
-  const text12 = '別ウィンドウでこの周辺のグーグルマップを開く'
+  
 
   // encodeURIComponent〒 なくても入る
 
