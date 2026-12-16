@@ -2,7 +2,6 @@
 
 const setText = (tag, text) => { tag.textContent = text; };
 
-
 const sec11 = document.querySelector('#sec11');
 
 const searchBtn = sec11.querySelector('#searchBtn');
@@ -12,15 +11,15 @@ const deleteHistoryBtn = sec11.querySelector('#deleteHistoryBtn');
 const select = sec11.querySelector('select');
 const div = sec11.querySelector('div');
 const p = sec11.querySelector('p');
-const resultTable = sec11.querySelector('.result-table');
 const input = sec11.querySelector('input');
 const form = sec11.querySelector('form');
 const span = sec11.querySelector('span');
 const table = sec11.querySelector('table');
 const tbody = sec11.querySelector('tbody');
-const article = sec11.querySelector('article')
+const article = sec11.querySelector('article');
 
 let isSearching = false;
+let isSelected = false;
 let hasCreated = false;
 let zipNum = '';
 let addressTable = '';
@@ -29,24 +28,21 @@ let rapids = [];
 let tableHeadPart = '';
 let tableBodyPart = '';
 let tableComplete = '';
-let googleMapUrl = ''
+let googleMapUrl = '';
 let searchHistory = '';
 
-input.addEventListener('focus', () => setText(p, text01));
-input.addEventListener('blur', () => setText(p, text02));
+input.addEventListener('focus', () => {
+  if (isSelected) { setText(p, guideText05); return;}
+  setText(p, guideText01);
+});
+input.addEventListener('blur', () => {
+  if (isSelected) { setText(p, guideText05); return;}
+  setText(p, guideText02);
+});
 input.focus();
-input.placeholder = text03;
+input.placeholder = guideText03;
 
-select.innerHTML = `
-  <option value="" disabled selected>== 例: 複数の住所が出てくる郵便番号 ==</option>
-  <option value="0493521"> 0493521 </option>
-  <option value="4520961"> 4520961 </option>
-  <option value="0294205"> 0294205 </option>
-  <option value="" disabled>== 例: 郵便番号に対して一つの住所 ==</option>
-  <option value="1000001">1000001</option>
-  <option value="1500001">1500001</option>
-  <option value="1600022">1600022</option>
-`;
+select.innerHTML = html01;
 
 const checkRapid = (e) => {
   if (e.key !== 'Enter') { return; }
@@ -55,38 +51,55 @@ const checkRapid = (e) => {
   rapids.push(now);
   countEnter = rapids.length;
 };
+const openOtherWindow = (e) => {
+  const a = e.target.closest('a');
+  if (!a) { return; }
+  e.preventDefault();  // リロード禁止
+  window.open(a.href, 'mapWindow', option01);
+};
+const setSelected = () => {
+  input.value = select.value;
+  input.focus();
+  const len = input.value.length;
+  input.setSelectionRange(len, len);
+  isSelected = true;
+  setText(p, guideText05);
+};
 
+select.addEventListener('change', setSelected);
+sec11.addEventListener('click', openOtherWindow);
 form.addEventListener('keydown', checkRapid);
 form.addEventListener('submit', async (e) => {
   e.preventDefault(); // リロード禁止
   if (isSearching) { return; }
 
   zipNum = input.value;
+  select.value = '';
 
   if (zipNum === '') {
-    if (countEnter >= 4) { alert(text14); countEnter = 0; }
-    if (hasCreated) { setText(p, text13); input.value = ''; return; }
-    setText(p, text04); input.value = ''; return;
+    if (countEnter >= 4) { alert(errText07); countEnter = 0; }
+    if (hasCreated) { setText(p, guideText04); input.value = ''; return; }
+    setText(p, errText01); input.value = ''; return;
   }
   if (/[^!-~]/.test(zipNum)) {
-    setText(p, text05); input.value = ''; return;
+    setText(p, errText02); input.value = ''; return;
   }
 
-  zipNum = zipNum.replaceAll("-", "");
+  zipNum = zipNum.replaceAll('-', '');
 
   if (/[^0-9]/.test(zipNum)) {
-    setText(p, text06); input.value = ''; return;
+    setText(p, errText03); input.value = ''; return;
   }
   if (zipNum.length !== 7) {
-    setText(p, text07); input.value = ''; return;
+    setText(p, errText04); input.value = ''; return;
   }
 
   isSearching = true;
-  setText(p, `${text08}: ${zipNum}`);
+  setText(p, `${infoText01}: ${zipNum}`);
   input.value = '';
   input.placeholder = '';
 
-  await zipSerch();
+  await zipSearch();
   statusCheck(addressTable);
 
   isSearching = false;
@@ -96,21 +109,22 @@ form.addEventListener('submit', async (e) => {
   createTable(addressTable.results);
 });
 
-const zipSerch = async () => {
+const zipSearch = async () => {
   try {
     const response = await fetch(`${zipUrl}${zipNum}`);
     addressTable = await response.json();
   } catch (err) { }
 };
+
 const statusCheck = (data) => {
   if (data.status === 400 || data.status === 500) {
-    setText(p, text10);
+    setText(p, errText05);
     input.value = '';
     addressTable = '';
     return;
   }
   if (data.results === null) {
-    setText(p, text11);
+    setText(p, errText06);
     input.value = '';
     addressTable = '';
     return;
@@ -122,47 +136,16 @@ const buildGoogleMapUrl = (num) => {
   googleMapUrl = `${mapUrl}${cleanNum}`;
 };
 
-const bindMapClick = () => {
-  const link = article.querySelector('a');
-  if (!link) { return; }
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.open(
-      googleMapUrl,
-      'mapWindow',
-      'width=800,height=650,left=600,top=200,noopener,noreferrer'
-    );
-  });
-};
-
-const bindMapClick2 = () => {
-  const link = div.querySelector('a');
-  if (!link) { return; }
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.open(
-      googleMapUrl,
-      'mapWindow',
-      'width=800,height=650,left=600,top=200,noopener,noreferrer'
-    );
-  });
-};
-
 const createTable = (data) => {
   buildGoogleMapUrl(zipNum);
 
   tableHeadPart = `
-      <table>
-        <thead>
-          <tr>
-            <th colspan="3">${text09}${zipNum}</th>
-          </tr>
-          <tr>
-            <th>都道府県</th>
-            <th>市区町村</th>
-            <th>町域</th>
-          </tr>
-        </thead>
+      <table><thead>
+      <tr><th colspan="3">
+        ${infoText02}${zipNum}
+      </th></tr>
+      <tr><th>都道府県</th> <th>市区町村</th> <th>町域</th> </tr>
+      </thead>
     `;
 
   tableBodyPart = '<tbody>';
@@ -175,31 +158,32 @@ const createTable = (data) => {
         </tr>
       `;
   });
-
-  tableBodyPart += `
-        <tr>
-          <td colspan="3">
-            <a href="${googleMapUrl}" target="_blank" rel="noopener noreferrer">${text12}</a>
-          </td>
-        </tr>
-      </tbody></table>
+  tableBodyPart += `  
+      <tr> <td colspan="3">
+      <a href="${googleMapUrl}" ${option02}> ${infoText03} </a>
+      </td></tr></tbody></table>
     `;
 
   tableComplete = `${tableHeadPart}${tableBodyPart}`;
   article.innerHTML = tableComplete;
 
-  bindMapClick();
-
   hasCreated = true;
 };
 
 clearBtn.addEventListener('click', () => {
-  if (!article.innerHTML.trim()) { alert(text16); input.focus(); return; }
+  if (isSelected) {
+    input.value = '';
+    select.value = '';
+    p.textContent = '';
+    isSelected = false;
+    input.focus();
+    return;
+  }
+  if (!article.innerHTML.trim()) { alert(noticeText02); input.focus(); return; }
   article.innerHTML = '';
   p.textContent = '';
   input.value = '';
-  input.placeholder = text03;
-
+  input.placeholder = guideText03;
   hasCreated = false;
   zipNum = '';
   addressTable = '';
@@ -207,18 +191,17 @@ clearBtn.addEventListener('click', () => {
   tableBodyPart = '';
   tableComplete = '';
   googleMapUrl = '';
-
   input.focus();
 });
+
 saveHistoryBtn.addEventListener('click', () => {
-  if (!tableComplete) { alert(text15); return; }
+  if (!tableComplete) { alert(noticeText01); return; }
   searchHistory += tableComplete;
   div.innerHTML = searchHistory;
   tableComplete = '';
-  bindMapClick2();
 });
 deleteHistoryBtn.addEventListener('click', () => {
-  if (!div.innerHTML.trim()) { alert(text17); input.focus(); return; }
+  if (!div.innerHTML.trim()) { alert(noticeText03); input.focus(); return; }
   searchHistory = '';
   div.innerHTML = '';
 });

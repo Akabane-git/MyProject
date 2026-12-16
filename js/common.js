@@ -104,9 +104,9 @@ if (header) {
 const footer = document.querySelector('footer');
 if (footer) {
   footer.innerHTML = `
-    <button type="button" class="top-btn-pos">↑</button>
+    <button type="button" class="top-btn-pos">▲</button>
     <button type="button" class="middle-btn-pos">〇</button>
-    <button type="button" class="bottom-btn-pos">↓</button>
+    <button type="button" class="bottom-btn-pos">▼</button>
   `;
   const topBtn = footer.querySelector('.top-btn-pos');
   if (topBtn) {
