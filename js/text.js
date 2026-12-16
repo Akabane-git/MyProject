@@ -17,7 +17,7 @@
   const text15 = '残すものは何もありません'
   const text16 = 'クリアするものが何もありません'
   const text17 = '削除する履歴は何もありません'
-  
+    
   const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';
   const mapUrl = 'https://www.google.com/maps/search/?api=1&query=';
   
