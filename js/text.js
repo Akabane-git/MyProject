@@ -24,6 +24,7 @@ const errText07 = 'エンターを連打しないでください';
 const noticeText01 = '残すものは何もありません';
 const noticeText02 = 'クリアするものが何もありません';
 const noticeText03 = '削除する履歴は何もありません';
+const noticeText04 = '出力する履歴は何もありません';
 
 // 検索・地図リンク用のURL（末尾に郵便番号をつなげて使う）
 const zipUrl = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=';

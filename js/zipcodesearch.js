@@ -8,6 +8,7 @@ const searchBtn = sec11.querySelector('#searchBtn');
 const saveHistoryBtn = sec11.querySelector('#saveHistoryBtn');
 const clearBtn = sec11.querySelector('#clearBtn');
 const deleteHistoryBtn = sec11.querySelector('#deleteHistoryBtn');
+const outputBtn = sec11.querySelector('#outputBtn');
 const select = sec11.querySelector('select');
 const div = sec11.querySelector('div');
 const p = sec11.querySelector('p');
@@ -208,9 +209,56 @@ saveHistoryBtn.addEventListener('click', () => {
   searchHistory += tableComplete;
   div.innerHTML = searchHistory;
   tableComplete = '';
+  article.innerHTML = '';
+  
 });
 deleteHistoryBtn.addEventListener('click', () => {
   if (!div.innerHTML.trim()) { alert(noticeText03); input.focus(); return; }
   searchHistory = '';
   div.innerHTML = '';
+});
+
+outputBtn.addEventListener('click', () => {
+  if (!div.innerHTML.trim()) { alert(noticeText04); input.focus(); return; }
+
+  const formatHistoryText = (htmlString) => {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlString, 'text/html');
+    const tables = [...doc.querySelectorAll('table')];
+    if (!tables.length) { return ''; }
+
+    return tables
+      .map((table, index) => {
+        const title = table.querySelector('thead tr:first-child th')?.textContent.trim() || '';
+        const addressLines = [...table.querySelectorAll('tbody tr')]
+          .map((tr) => {
+            const cells = [...tr.querySelectorAll('td')];
+            if (cells.length !== 3) { return ''; }
+            return cells
+              .map((td) => td.textContent.trim())
+              .filter(Boolean)
+              .join(' ');
+          })
+          .filter(Boolean);
+
+        const header = `${index + 1}. ${title}`.trim();
+        return [header, ...addressLines].join('\n');
+      })
+      .join('\n\n');
+  };
+
+  const text = formatHistoryText(searchHistory);
+  if (!text) {
+    alert(noticeText04);
+    input.focus();
+    return;
+  }
+
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'search-history.txt';
+  a.click();
+  URL.revokeObjectURL(url);
 });
