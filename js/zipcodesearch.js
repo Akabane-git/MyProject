@@ -32,11 +32,11 @@ let googleMapUrl = '';
 let searchHistory = '';
 
 input.addEventListener('focus', () => {
-  if (isSelected) { setText(p, guideText05); return;}
+  if (isSelected) { setText(p, guideText05); return; }
   setText(p, guideText01);
 });
 input.addEventListener('blur', () => {
-  if (isSelected) { setText(p, guideText05); return;}
+  if (isSelected) { setText(p, guideText05); return; }
   setText(p, guideText02);
 });
 input.focus();
@@ -172,10 +172,18 @@ const createTable = (data) => {
 
 clearBtn.addEventListener('click', () => {
   if (isSelected) {
-    input.value = '';
-    select.value = '';
+    article.innerHTML = '';
     p.textContent = '';
+    input.value = '';
+    input.placeholder = guideText03;
+    hasCreated = false;
     isSelected = false;
+    zipNum = '';
+    addressTable = '';
+    tableHeadPart = '';
+    tableBodyPart = '';
+    tableComplete = '';
+    googleMapUrl = '';
     input.focus();
     return;
   }
@@ -185,6 +193,7 @@ clearBtn.addEventListener('click', () => {
   input.value = '';
   input.placeholder = guideText03;
   hasCreated = false;
+  isSelected = false;
   zipNum = '';
   addressTable = '';
   tableHeadPart = '';
