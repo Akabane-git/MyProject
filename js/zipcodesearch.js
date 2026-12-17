@@ -1,9 +1,30 @@
 //  js\zipcodesearch.js
 
+// 変数とsetTextはsecXXを外れても使える
 const setText = (tag, text) => { tag.textContent = text; };
+let isSearching = false;
+let isSelected = false;
+let hasCreated = false;
+let zipNum = '';
+let addressTable = '';
+let countEnter = 0;
+let countClear = 0;
+let countSave = 0;
+let countDelete = 0;
+let countOutput = 0;
+let rapids = [];
+let tableHeadPart = '';
+let tableBodyPart = '';
+let tableComplete = '';
+let googleMapUrl = '';
+let searchHistory = '';
+let historyText = '';
 
+// sec10での動き
+const sec10 = document.querySelector('#sec10');
+
+// sec11での動き
 const sec11 = document.querySelector('#sec11');
-
 const searchBtn = sec11.querySelector('#searchBtn');
 const saveHistoryBtn = sec11.querySelector('#saveHistoryBtn');
 const clearBtn = sec11.querySelector('#clearBtn');
@@ -15,22 +36,23 @@ const p = sec11.querySelector('p');
 const input = sec11.querySelector('input');
 const form = sec11.querySelector('form');
 const span = sec11.querySelector('span');
+const pre = sec11.querySelector('pre');
 const table = sec11.querySelector('table');
 const tbody = sec11.querySelector('tbody');
 const article = sec11.querySelector('article');
 
-let isSearching = false;
-let isSelected = false;
-let hasCreated = false;
-let zipNum = '';
-let addressTable = '';
-let countEnter = 0;
-let rapids = [];
-let tableHeadPart = '';
-let tableBodyPart = '';
-let tableComplete = '';
-let googleMapUrl = '';
-let searchHistory = '';
+// ボタン管理
+const btnText01 = '検索';
+const btnText02 = 'クリア';
+const btnText03 = '検索結果を履歴に移す';
+const btnText04 = '履歴を削除';
+const btnText05 = '履歴をシンプルなテキストで出力';
+setText(searchBtn, btnText01);
+setText(clearBtn, btnText02);
+setText(saveHistoryBtn, btnText03);
+setText(deleteHistoryBtn, btnText04);
+setText(outputBtn, btnText05);
+
 
 input.addEventListener('focus', () => {
   if (isSelected) { setText(p, guideText05); return; }
@@ -40,6 +62,7 @@ input.addEventListener('blur', () => {
   if (isSelected) { setText(p, guideText05); return; }
   setText(p, guideText02);
 });
+
 input.focus();
 input.placeholder = guideText03;
 
@@ -76,6 +99,8 @@ form.addEventListener('submit', async (e) => {
 
   zipNum = input.value;
   select.value = '';
+  zipNum = zipNum.replaceAll(' ', '');
+  zipNum = zipNum.replaceAll('　', '');
 
   if (zipNum === '') {
     if (countEnter >= 4) { alert(errText07); countEnter = 0; }
@@ -87,6 +112,8 @@ form.addEventListener('submit', async (e) => {
   }
 
   zipNum = zipNum.replaceAll('-', '');
+  zipNum = zipNum.replaceAll(' ', '');
+  zipNum = zipNum.replaceAll('　', '');
 
   if (/[^0-9]/.test(zipNum)) {
     setText(p, errText03); input.value = ''; return;
@@ -171,6 +198,12 @@ const createTable = (data) => {
   hasCreated = true;
 };
 
+clearBtn.addEventListener('mouseenter', () => {
+  countClear += 1;
+  if (countClear <= 3) { clearBtn.dataset.tooltip = noticeText05; }
+  else if (countClear === 4) { clearBtn.dataset.tooltip = noticeText06; }
+});
+clearBtn.addEventListener('mouseleave', () => { clearBtn.dataset.tooltip = ''; });
 clearBtn.addEventListener('click', () => {
   if (isSelected) {
     article.innerHTML = '';
@@ -204,6 +237,17 @@ clearBtn.addEventListener('click', () => {
   input.focus();
 });
 
+saveHistoryBtn.addEventListener('mouseenter', () => {
+  countSave += 1;
+  if (countSave <= 3) {
+    saveHistoryBtn.dataset.tooltip = noticeText07;
+  } else if (countSave === 4) {
+    saveHistoryBtn.dataset.tooltip = noticeText06;
+  }
+});
+saveHistoryBtn.addEventListener('mouseleave', () => {
+  saveHistoryBtn.dataset.tooltip = '';
+});
 saveHistoryBtn.addEventListener('click', () => {
   if (!tableComplete) { alert(noticeText01); return; }
   searchHistory += tableComplete;
@@ -212,12 +256,35 @@ saveHistoryBtn.addEventListener('click', () => {
   article.innerHTML = '';
   
 });
+
+deleteHistoryBtn.addEventListener('mouseenter', () => {
+  countDelete += 1;
+  if (countDelete <= 3) {
+    deleteHistoryBtn.dataset.tooltip = noticeText08;
+  } else if (countDelete === 4) {
+    deleteHistoryBtn.dataset.tooltip = noticeText06;
+  }
+});
+deleteHistoryBtn.addEventListener('mouseleave', () => {
+  deleteHistoryBtn.dataset.tooltip = '';
+});
 deleteHistoryBtn.addEventListener('click', () => {
   if (!div.innerHTML.trim()) { alert(noticeText03); input.focus(); return; }
   searchHistory = '';
   div.innerHTML = '';
 });
 
+outputBtn.addEventListener('mouseenter', () => {
+  countOutput += 1;
+  if (countOutput <= 3) {
+    outputBtn.dataset.tooltip = noticeText09;
+  } else if (countOutput === 4) {
+    outputBtn.dataset.tooltip = noticeText06;
+  }
+});
+outputBtn.addEventListener('mouseleave', () => {
+  outputBtn.dataset.tooltip = '';
+});
 outputBtn.addEventListener('click', () => {
   if (!div.innerHTML.trim()) { alert(noticeText04); input.focus(); return; }
 
@@ -253,12 +320,102 @@ outputBtn.addEventListener('click', () => {
     input.focus();
     return;
   }
-
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'search-history.txt';
-  a.click();
-  URL.revokeObjectURL(url);
+  historyText = text;
+  setText(pre, historyText);
+  searchHistory = '';
+  div.innerHTML = '';
+      article.innerHTML = '';
+    p.textContent = '';
+    input.value = '';
+    input.placeholder = '';
+    isSelected = false;
+    zipNum = '';
+    addressTable = '';
+    tableHeadPart = '';
+    tableBodyPart = '';
+    tableComplete = '';
+    googleMapUrl = '';
+    showOutputButtons();
 });
+
+const btnText06 = 'このテキストをクリップボードにコピーして表示を削除';
+const btnText07 = 'このテキストをメモ帳形式にしてダウンロードして表示を削除';
+const btnText08 = 'このテキストの表示を削除';
+
+const sec12 = document.querySelector('#sec12');
+
+const showOutputButtons = () => {
+  if (pre.textContent.trim() !== '') {
+    sec12.innerHTML = `
+      <button type="button" id="clearTextBtn"></button><br>  
+      <button type="button" id="copyClearBtn"></button><br>
+      <button type="button" id="downloadClearBtn"></button><br>
+   `;
+    setText(sec12.querySelector('#copyClearBtn'), btnText06);
+    setText(sec12.querySelector('#downloadClearBtn'), btnText07);
+    setText(sec12.querySelector('#clearTextBtn'), btnText08);
+  }
+};
+sec12.addEventListener('click', async (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) { return; } // sec12全部を指しているのでこれがなかったら
+
+  if (btn.id === 'clearTextBtn') {
+    setText(pre, '');
+    historyText = '';
+    sec12.innerHTML = '';
+  } else if (btn.id === 'copyClearBtn') {
+    const textToCopy = historyText || pre.textContent;
+    if (!textToCopy.trim()) { return; }
+
+    await navigator.clipboard.writeText(textToCopy);
+    setText(pre, '');
+    historyText = '';
+    sec12.innerHTML = '';
+  } else if (btn.id === 'downloadClearBtn') {
+    const textToDownload = historyText || pre.textContent;
+    if (!textToDownload.trim()) { return; }
+
+    const blob = new Blob([textToDownload], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'search-history.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+
+    setText(pre, '');
+    historyText = '';
+    sec12.innerHTML = '';
+  }
+});
+
+
+
+// <footer> </footer> に自動挿入
+const footer = document.querySelector('footer');
+if (footer) {
+  footer.innerHTML = `
+    <button type="button" class="top-btn-pos">▲</button>
+    <button type="button" class="middle-btn-pos">〇</button>
+    <button type="button" class="bottom-btn-pos">▼</button>
+  `;
+  const topBtn = footer.querySelector('.top-btn-pos');
+  if (topBtn) {
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  const middleBtn = footer.querySelector('.middle-btn-pos');
+  if (middleBtn) {
+    middleBtn.addEventListener('click', () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight / 2, behavior: 'smooth' });
+    });
+  }
+  const bottomBtn = footer.querySelector('.bottom-btn-pos');
+  if (bottomBtn) {
+    bottomBtn.addEventListener('click', () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    });
+  }
+}
