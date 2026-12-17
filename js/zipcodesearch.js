@@ -20,9 +20,6 @@ let googleMapUrl = '';
 let searchHistory = '';
 let historyText = '';
 
-// sec10での動き
-const sec10 = document.querySelector('#sec10');
-
 // sec11での動き
 const sec11 = document.querySelector('#sec11');
 const searchBtn = sec11.querySelector('#searchBtn');
@@ -338,11 +335,14 @@ outputBtn.addEventListener('click', () => {
     showOutputButtons();
 });
 
+// sec12の動き
+const sec12 = document.querySelector('#sec12');
+
 const btnText06 = 'このテキストをクリップボードにコピーして表示を削除';
 const btnText07 = 'このテキストをメモ帳形式にしてダウンロードして表示を削除';
 const btnText08 = 'このテキストの表示を削除';
 
-const sec12 = document.querySelector('#sec12');
+
 
 const showOutputButtons = () => {
   if (pre.textContent.trim() !== '') {
