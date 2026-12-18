@@ -12,6 +12,7 @@ let countClear = 0;
 let countSave = 0;
 let countDelete = 0;
 let countOutput = 0;
+let countHit = 0;
 let rapids = [];
 let tableHeadPart = '';
 let tableBodyPart = '';
@@ -120,7 +121,7 @@ form.addEventListener('submit', async (e) => {
   }
 
   isSearching = true;
-  setText(p, `${infoText01}: ${zipNum}`);
+  // setText(p, `${infoText01}: ${zipNum}`);
   input.value = '';
   input.placeholder = '';
 
@@ -128,8 +129,8 @@ form.addEventListener('submit', async (e) => {
   statusCheck(addressTable);
 
   isSearching = false;
-
   zipNum = `${zipNum.slice(0, 3)} - ${zipNum.slice(3)}`;
+  countHit = addressTable.results.length;
 
   createTable(addressTable.results);
 });
@@ -161,14 +162,22 @@ const buildGoogleMapUrl = (num) => {
   googleMapUrl = `${mapUrl}${cleanNum}`;
 };
 
+
+
 const createTable = (data) => {
   buildGoogleMapUrl(zipNum);
+  
 
   tableHeadPart = `
       <table><thead>
-      <tr><th colspan="3">
-        ${infoText02}${zipNum}
-      </th></tr>
+      <tr>
+      <th colspan="2">
+        ${infoText02}${zipNum} 
+      </th>
+      <th>
+      取得数：${countHit}件
+      </th>
+      </tr>
       <tr><th>都道府県</th> <th>市区町村</th> <th>町域</th> </tr>
       </thead>
     `;

@@ -109,3 +109,4 @@ const html01 = `
 // option: 機能・設定を表す定数
 const option01 = 'width=800,height=650,left=600,top=200,noopener,noreferrer';
 const option02 = 'target="_blank" rel="noopener noreferrer"';
+const option03 = ' ';
