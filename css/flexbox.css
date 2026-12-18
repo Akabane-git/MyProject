@@ -1,0 +1,140 @@
+@charset "utf-8";
+
+html {
+  height: 100%;
+}
+
+body {
+  /* margin: 0; */
+  /* border: 8px solid blue; */
+  /* box-sizing: border-box; */
+  /* height: 100%;
+  display: flex;
+  flex-direction: column; */
+}
+
+header {
+  /* background: pink; */
+  display: flex;
+  /* justify-content: space-between; */
+}
+
+main {
+  background: skyblue;
+  flex: 1;
+}
+
+nav {
+  /* background: tomato;
+  width: 160px;
+  order: -1; */
+  margin-left: auto;
+}
+ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+}
+a{
+  /* background: pink; */
+  display: block;
+  width: 100px;
+  line-height: 64px;
+  text-align: center;
+}
+a:hover{
+  background: #eee;
+}
+
+aside {
+  background: orange;
+  width: 160px;
+}
+
+footer {
+  background: silver;
+}
+
+article {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+article + article{
+  margin-top: 32px;
+}
+article:nth-child(even){
+  flex-direction: row-reverse;
+}
+.text {
+  /* background: pink; */
+  flex: 1;
+}
+h1{
+  margin: 0;
+  font-size: 22px;
+}
+
+
+.container {
+  /* border: solid blue 8px; */
+  /* 中のアイテムがline(inline) 横につながる */
+  display: flex;
+  flex: 1;
+  /* width: 280px; */
+  /* height: 240px; */
+  /* flex-wrap: wrap; */
+  /* gap: 16px */
+  /* gap: calc((280px - 80px * 3) / 2); */
+
+  /* 主軸横軸 */
+  /* flex-direction: row-reverse; */
+  /* flex-direction: column; */
+  /* flex-direction: column-reverse; */
+  /* container そのものを横につなげる */
+  /* display: inline-flex;*/
+
+  /* スタート位置 */
+  /* justify-content: space-between; */
+  /* justify-content: center; */
+
+  /* 縦軸 */
+  /* align-items: center; */
+}
+
+.item-1 {
+  width: 80px;
+  height: 80px;
+  background-color: pink;
+  /* align-self: center; */
+  flex: 1;
+}
+
+.item-2 {
+  width: 80px;
+  height: 80px;
+  background-color: skyblue;
+  /* margin-left: auto; */
+  /* order: 1; */
+  flex: 2;
+}
+
+.item-3 {
+  width: 80px;
+  height: 80px;
+  background-color: orange;
+  flex: 1;
+}
+
+.item-4 {
+  width: 80px;
+  height: 80px;
+  background-color: silver;
+}
+
+.item-5 {
+  width: 80px;
+  height: 80px;
+  background-color: tomato;
+}

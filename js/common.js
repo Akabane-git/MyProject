@@ -27,6 +27,7 @@ if (header) {
     <h2>Content</h2>
     <ul>
         <li><a href="index.html">Index</a></li>
+        <li><a href="tags3.html">HTML Tag</a></li>
         <li><a href="jsgrammar.html">JavaScript Grammar</a></li>
         <li><a href="jsfunction.html">JavaScript function</a></li>
         <li><a href="jsdatastructure.html">JavaScript Data Structure</a></li>

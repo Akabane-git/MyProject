@@ -1,0 +1,125 @@
+@charset "utf-8";
+
+header {
+  background: pink;
+  display: flex;
+  justify-content: space-between;
+}
+h1 {
+  margin: 0;
+  font-size: 16px;
+}
+main {
+  background: skyblue;
+}
+nav {
+  background: orange;
+}
+aside {
+  background: tomato;
+  display: none;
+}
+footer {
+  background: silver;
+}
+body {
+  margin: 0;
+  /* background: pink; */
+}
+.container{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.box{
+  height: 80px;
+  padding: 8px;
+  box-sizing: border-box;
+  width: calc((100% - 8px) / 2);
+}
+.box-1{
+  background: pink;
+}
+.box-2{
+  background: skyblue;
+}
+.box-3{
+  background: orange;
+}
+.box-4{
+  background: tomato;
+}
+.box-5{
+  background: silver;
+}
+
+header,
+h1,
+main,
+nav,
+aside,
+footer {
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.pc-menu {
+  display: none;
+}
+
+/* メディアクエリー最小でも600px以上の時に */
+@media(min-width: 600px) {
+  /* = if(width >= 600px) */
+  .box{
+    width: calc((100% - 8px - 8px) / 3);
+  }
+  .sp-menu {
+    display: none;
+  }
+  .pc-menu{
+    display: block;
+  }
+  .container {
+    display: flex;
+  }
+  nav {
+    width: 160px;
+    /* order: -1; */
+  }
+  main {
+    flex: 1;
+  }
+  aside {
+    display: block;
+    width: 150px;
+  }
+}
+
+/* デスクトップファースト max以下なら */
+@media(max-width: 800px) {
+  /* = if(width <= 800px) */
+  /* body {
+    background: skyblue;
+  } */
+}
+
+@media(max-width: 600px) {
+  /* = if(width <= 600px) */
+  /* body {
+    background: orange;
+  } */
+}
+
+/* モバイルファースト min 以上なら
+@media(min-width: 600px) {
+   = if(width >= 600px)
+  body {
+    background: skyblue;
+  }
+}
+@media(min-width: 800px) {
+   = if(width >= 800px)
+  body {
+    background: orange;
+  }
+} */

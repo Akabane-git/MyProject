@@ -1,0 +1,113 @@
+@charset "utf-8";
+
+/* 全称セレクター: すべての要素に掛かる */
+*{
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* セレクターの優先度 ≒ 詳細度(同等なら一番下)*/
+/* htmlにstyleが強い
+   cssの!importantのほうがもっと強い */
+a{ color: red; }
+.link{ color: green; }
+.link[target]{ color: pink; }
+a.link[target]{ color: yellow; }
+a.link[href]{ color: blue; }
+
+/* 要素セレクター */
+body{
+  /* background: gainsboro; */
+}
+h1{
+  /* background: pink; */
+}
+p{
+  /* background: skyblue; */
+}
+
+/* クラスセレクター */
+.box{
+/* width: 160px;
+height: 80px; */
+}
+.box-1{
+background: pink;
+}
+.box-2{
+  background: skyblue;
+}
+.box-3{
+  background: orange;
+}
+
+
+/* idセレクター */
+#circle{
+  width: 80px;
+  height: 80px;
+  background: skyblue;
+  border-radius: 50%;
+}
+
+/* 属性セレクター */
+[target]{
+  font-weight: bold;
+}
+[type="password"]{
+  border: 8px solid blue;
+}
+
+/* 複合セレクター */
+div.box{
+  /* color: red; */
+}
+div:not(.box){
+  border: 1px solid red;
+}
+
+/* 疑似要素 */
+p::before{
+  content: '- ';
+}
+p::after{
+  content: ' -';
+}
+
+/* 疑似クラス 3, odd,even, 3n等*/
+li:nth-child(3n){
+  color: red;
+}
+li:first-child{
+  background: pink;
+}
+li:last-child{
+  background: skyblue;
+}
+button:hover{
+  font-weight: bold;
+}
+button:active{
+  border: 8px solid red;
+}
+input:focus{
+  border: 8px solid blue;
+}
+
+/* セレクターリスト */
+h1, p{
+  /* background: pink; */
+}
+
+/* 子結合子 子要素のみへのプロパティ*/
+section > p{
+  color: red;
+}
+section p{
+  background: skyblue;
+}
+
+/* 隣接兄弟結合子 */
+/* li + li{
+  border-top: 1px solid red;
+} */

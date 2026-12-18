@@ -1,0 +1,123 @@
+@charset "utf-8";
+
+/* ハイホン2文字から始める設定をvarで予備だせる */
+:root{
+  --brand-color: skyblue;
+}
+
+body {
+  margin: 0;
+}
+
+header{
+  /* height: 160px; */
+  /* background: url(logo.png) center/cover pink; */
+  /* background-color: pink; */
+  /* background-image: url(logo.png); */
+  /* background-size: 60px; */
+}
+
+section{
+  /* background: pink; */
+  max-width: 600px;
+  margin: 0 auto;
+  width: calc(100% - 16px - 16px);
+}
+
+h1{
+  margin: 0;
+color: var(--brand-color);
+border-bottom: 2px solid var(--brand-color);
+  /* color: orange; */
+  /* border-bottom: 2px solid orange; */
+  /* background: skyblue; */
+  /* color:rgb(15, 230, 22); */
+  /* width: 6em; */
+  /* width: 10rem; */
+  /* font-size: 22px; */
+  /* text-align: center; */
+  /* line-height: 160px; */
+}
+
+p {
+  margin: 0;
+  /* background-color: orange; */
+  /* width: 6em; 範囲内の文字が基準*/
+  /* width: 10rem; @charset "utf-8";が基準*/
+}
+
+a{
+  display: inline-block;
+  width: 160px;
+  height: 32px;
+  line-height: 32px;
+  border: 1px solid black;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+button{
+  all: unset;
+  display: inline-block;
+  width: 160px;
+  height: 32px;
+  line-height: 32px;
+  border: 1px solid black;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+
+}
+
+
+
+
+ul{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li{
+  background: lightgray;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  width: 320px;
+}
+
+img {
+  /* width: 80px; */
+  /* height: 80px; */
+  /* float: right; */
+  /* border-radius: 50%; */
+  /* object-fit: cover; */
+  /* opacity: .3; */
+  /* 文字のbaselineからの調整 */
+  /* vertical-align: bottom; */
+}
+
+/* 要素セレクター */
+table{
+  border-collapse: collapse;
+  width: 400px;
+}
+th{
+  border: 1px solid black;
+  padding: 8px;
+  background: gainsboro;
+}
+td{
+  border: 1px solid black;
+  padding: 8px;
+}
+
+/* クラスセレクター */
+.p-1 {
+  /* display: flow-root; */
+}
+
+.p-2 {
+  /* clear: right; */
+}

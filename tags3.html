@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8"> <!-- UTF-8は確定要素 -->
+  <!-- name属性と content属性はセット -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="プログラミングを 3 分動画で学べるサービスです">
+  <title>My Study Content</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <header>
+      <img src="logo.png" alt="ロゴ画像" width="160" height="160">
+      <h1>ドットインストール</h1>
+      <p>こんにちは！こんにちは！こんにちは！こんにちは！こんにちは！こんにちは！こんにちは！こんにちは！こんにちは！</p>
+    </header>
+
+    <form>
+      <div>
+        <label> お名前 <input type="text" placeholder="例: 山田太郎"> </label>
+      </div>
+      <div>
+        <label> パスワード <input type="password"> </label>
+      </div>
+      <div>
+        <label> 数量 <input type="number"> </label>
+      </div>
+      <div>
+        <label> 日付 <input type="date"> </label>
+      </div>
+
+
+      <div>
+        <fieldset>
+          <legend>対象の商品</legend>
+          <label> <input type="checkbox" checked> 商品A </label>
+          <label> <input type="checkbox"> 商品B </label>
+          <label> <input type="checkbox"> 商品C </label>
+        </fieldset>
+      </div>
+
+      <div>
+        <fieldset>
+          <legend>延長保証</legend>
+          <label> <input type="radio" name="warranty"> 加入済 </label>
+          <label> <input type="radio" name="warranty"> 未加入 </label>
+          <label> <input type="radio" name="warranty"> わからない </label>
+        </fieldset>
+      </div>
+
+      <div>
+        <label>
+          種別
+          <select>
+            <option>-- お問い合わせ種別を選んでください --</option>
+            <option selected>商品が届かない</option>
+            <option>商品が壊れた</option>
+            <option>間違って届いた</option>
+            <option>決済を変えたい</option>
+            <option>その他</option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <!-- <label for="content">内容</label>
+        <textarea id="content"></textarea> -->
+        <label>
+          内容
+          <textarea placeholder="例: 商品が届きません">こんにちは。
+こんにちは。
+          </textarea>
+        </label>
+      </div>
+      <div>
+        <button disabled>送信</button>
+        <!-- <input type="submit" value="送信２"> -->
+      </div>
+    </form>
+
+    <nav>
+      <h2>目次</h2>
+      <ol>
+        <li><a href="#features">サービスの特徴</a></li>
+        <li><a href="#lessons">提供中のレッスン</a></li>
+        <li><a href="#history">サービスの沿革</a></li>
+      </ol>
+    </nav>
+
+    <section id="features">
+      <h2>サービスの特徴</h2>
+      <p>
+        プログラム学習動画です<br>
+        3分動画で気軽に学習できます
+      </p>
+    </section>
+
+    <section id="lessons">
+      <h2>提供中のレッスン</h2>
+      <p>次のようなサービスを展開中です</p>
+      <ul>
+        <li>HTML</li> <!-- li: list itemの略 -->
+        <li>CSS</li>
+        <li>JavaScript</li>
+      </ul>
+    </section>
+
+    <section id="history">
+      <h2>サービスの沿革</h2>
+      <p>
+        サービスの沿革は次の通りです
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>年</th>
+            <th>出来事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2011</td>
+            <td>サービスの開始</td>
+          </tr>
+          <tr>
+            <td>2022</td>
+            <td><a href="https://256times.com" target="_blank">256times</a>の開始</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <section>
+    <h2>お知らせ</h2>
+    <article>
+      <h3><span style="color: red;">新</span>機能ができました！</h3>
+      <div style="margin-left: 40px;">
+        <p>
+          すごい機能です。すごい機能です。すごい機能です。すごい機能です。すごい機能です。すごい機能です。
+        </p>
+        <footer>
+          <p>投稿日: <time datetime="2026-11-20 15:18">2026-11-20 15:18</time> 投稿者: Akabane</p>
+        </footer>
+      </div>
+
+    </article>
+  </section>
+
+  <aside>
+    <h2>広告</h2>
+    <p>
+      広告です。広告です。広告です。広告です。広告です。広告です。広告です。広告です。広告です。広告です。
+    </p>
+  </aside>
+
+  <footer>
+    <small>@dotinstall.com</small>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+@charset "utf-8";
+
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  
+}
+
+header{
+  margin: 32px auto 0;
+  border: 4px solid gainsboro;
+  border-radius: 8px;
+}
+
+h1 {
+  margin: 0;
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid gainsboro;
+  font-size: 36px;
+  /* background-color: rgb(174, 174, 214); */
+  /* margin: 0; */
+  /* font-size: 36px; */
+  /* color: blue; */
+  /* line-height: 68px; 68px-36px÷2が上下の幅  */
+  /* line-height: 2; */
+  /* 比率2倍の半分が上下の幅 */
+  /* font-weight: normal; */
+  /* text-align: center; */
+  /* width: 80%; */
+  /* margin: 0 auto; */
+  /* boldで太字 */
+}
+
+
+p {
+  margin:  0;
+  padding: 8px;
+  line-height: 1.6;
+  /* background-color: skyblue; */
+  /* margin: 0; */
+  /* ブラウザの50%設定で、最大と最小を決める */
+  /* width: 80%; */
+  /* max-width: 400px; */
+  /* min-width: 200px; */
+  /* height: 80px; */
+  
+  /* 角を丸める */
+  /* border-radius: 16px 8px 8px 16px; */
+  /* 各辺の50%なので結果として円になる */
+  /* border-radius: 50%; */
+
+  /* 上 右 下 左 */
+  /* padding: 16px 8px 8px 16px; */
+  /* autoは左右のみに使える */
+  /* margin: 0 auto; */
+  /* 境界もbox内に収める */
+  /* box-sizing: border-box; */
+  /* あふれを隠す */
+  /* overflow: hidden; */
+  /* overflow: scroll; */
+  /* box-shadow: 8px 8px 8px gray; */
+
+}
